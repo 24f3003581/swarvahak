@@ -575,9 +575,9 @@ private fun SettingsTab(
             ElevatedCard(shape = RoundedCornerShape(20.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Docs & Legal", fontWeight = FontWeight.Bold)
-                    TextButton(onClick = { onOpenLink("https://swarvahak.udaan-visuals.workers.dev/docs") }) { Text("Setup Guides (ESP32 HFP & Mac Bridge)") }
-                    TextButton(onClick = { onOpenLink("https://swarvahak.udaan-visuals.workers.dev/privacy") }) { Text("Privacy Policy") }
-                    TextButton(onClick = { onOpenLink("https://swarvahak.udaan-visuals.workers.dev/terms") }) { Text("Terms & Conditions") }
+                    TextButton(onClick = { onOpenLink("https://swarvahak.pages.dev/docs") }) { Text("Setup Guides (ESP32 HFP & Mac Bridge)") }
+                    TextButton(onClick = { onOpenLink("https://swarvahak.pages.dev/privacy") }) { Text("Privacy Policy") }
+                    TextButton(onClick = { onOpenLink("https://swarvahak.pages.dev/terms") }) { Text("Terms & Conditions") }
                 }
             }
         }

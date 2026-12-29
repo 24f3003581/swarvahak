@@ -128,9 +128,9 @@ struct SettingsView: View {
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
-                    Link("Documentation & Setup Guides", destination: URL(string: "https://swarvahak.udaan-visuals.workers.dev/docs")!)
-                    Link("Privacy Policy", destination: URL(string: "https://swarvahak.udaan-visuals.workers.dev/privacy")!)
-                    Link("Terms & Conditions", destination: URL(string: "https://swarvahak.udaan-visuals.workers.dev/terms")!)
+                    Link("Documentation & Setup Guides", destination: URL(string: "https://swarvahak.pages.dev/docs")!)
+                    Link("Privacy Policy", destination: URL(string: "https://swarvahak.pages.dev/privacy")!)
+                    Link("Terms & Conditions", destination: URL(string: "https://swarvahak.pages.dev/terms")!)
                 }
 
                 Section("Important Reality Check (iOS & India)") {

@@ -1,7 +1,7 @@
 {
   "name": "SwarVahak ESP32 HFP Bridge",
   "version": "1.0.0",
-  "funding_url": "https://swarvahak.udaan-visuals.workers.dev",
+  "funding_url": "https://swarvahak.pages.dev",
   "builds": [
     {
       "chipFamily": "ESP32",

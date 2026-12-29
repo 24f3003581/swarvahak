@@ -1,0 +1,435 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E7E10295E789098F61879E1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31CF0348A03D4AA7098A2E6 /* SettingsView.swift */; };
+		19797C59E8136C6C8480A6A7 /* ContactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576805489B33B6CC1A7B9E38 /* ContactsService.swift */; };
+		271789D335EA5FBA2F3FBD55 /* CallsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED50F138AF73B6B1D5B3062 /* CallsView.swift */; };
+		35732671C2DA65A5B6F85398 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F55B8FC98A088DCBC8F5822 /* AppState.swift */; };
+		35B9D366F2F671D19271ED2E /* AudioLiveEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82060B2A6232ACAFEC03DCFB /* AudioLiveEngine.swift */; };
+		53634EF0CA94A5F37DDAF3FE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67143D96ADC9033FB9124CF1 /* Assets.xcassets */; };
+		5B5F174EC6CB79638CA42DE5 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B3E0A452EC2FBA59095960 /* SpeechService.swift */; };
+		6346EC62032E0BD9831AC70B /* SmartParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C3706840646DA903422B64 /* SmartParser.swift */; };
+		663805C5D909B4F0CF80FB5C /* GeminiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6781106D44A0C5501AACE8 /* GeminiService.swift */; };
+		6B7D2988ABF3559EE9375FA1 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2122D8FA132E8BBA61C446C /* LocalStore.swift */; };
+		78152C095015C47CB209F3DD /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3E589079C902A143022802 /* KeychainStore.swift */; };
+		8054F33CA1DE84003B5AA19E /* RelayClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DD3EBB0D677C42AAE2340FD /* RelayClient.swift */; };
+		9BCF55A2D46119DD5DFD4DF5 /* LiveCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F36F6AD7CCAF991D0F0B63 /* LiveCallView.swift */; };
+		B0181BCB67C6C71DD40416BF /* GeminiLiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4443E5A4C0A833F5E6AF75F4 /* GeminiLiveView.swift */; };
+		B1E81E5A0585A2B54E4B5B45 /* WhatsAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221701107F283E9004F26AE9 /* WhatsAppView.swift */; };
+		C4B1B37F14AE6E202E371334 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 771A1152F39A04BC03A92A28 /* Models.swift */; };
+		C6EBB9263AC118363928F245 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7744C313B8DDFE71BDEFC1 /* NotificationService.swift */; };
+		D1A6BD6F232641189F80C41A /* QRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3049624CA0BD5DBF0FD693D /* QRCodeView.swift */; };
+		D6AB18256F47CB45529A8623 /* ScheduleComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6188A596DB5B1D2A1AF0299 /* ScheduleComposerView.swift */; };
+		D98C8765ECA9BAB7A5A48580 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA14D4D45B75A6799AC9D57 /* Theme.swift */; };
+		DB7A26B19BC941EDA292EC27 /* MitraPersonalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 456486997625500AE54E52F3 /* MitraPersonalApp.swift */; };
+		DD330EEA13F248E2857F4D7A /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639ACCF035CE0195A77BC09D /* RootTabView.swift */; };
+		F272B8B221E9842C90EB661B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B170829FE842E13F277EA8DF /* HomeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0F55B8FC98A088DCBC8F5822 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		168B6B6D1C39C940974A2108 /* MitraPersonal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MitraPersonal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		221701107F283E9004F26AE9 /* WhatsAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsAppView.swift; sourceTree = "<group>"; };
+		33F36F6AD7CCAF991D0F0B63 /* LiveCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCallView.swift; sourceTree = "<group>"; };
+		4443E5A4C0A833F5E6AF75F4 /* GeminiLiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiLiveView.swift; sourceTree = "<group>"; };
+		456486997625500AE54E52F3 /* MitraPersonalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MitraPersonalApp.swift; sourceTree = "<group>"; };
+		4B7744C313B8DDFE71BDEFC1 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		54B3E0A452EC2FBA59095960 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		576805489B33B6CC1A7B9E38 /* ContactsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsService.swift; sourceTree = "<group>"; };
+		5C3E589079C902A143022802 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		639ACCF035CE0195A77BC09D /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		67143D96ADC9033FB9124CF1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6EA14D4D45B75A6799AC9D57 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		771A1152F39A04BC03A92A28 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		82060B2A6232ACAFEC03DCFB /* AudioLiveEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLiveEngine.swift; sourceTree = "<group>"; };
+		8DD3EBB0D677C42AAE2340FD /* RelayClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayClient.swift; sourceTree = "<group>"; };
+		A9C3706840646DA903422B64 /* SmartParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartParser.swift; sourceTree = "<group>"; };
+		AD6781106D44A0C5501AACE8 /* GeminiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiService.swift; sourceTree = "<group>"; };
+		AED50F138AF73B6B1D5B3062 /* CallsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallsView.swift; sourceTree = "<group>"; };
+		B170829FE842E13F277EA8DF /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B2122D8FA132E8BBA61C446C /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
+		C31CF0348A03D4AA7098A2E6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C6188A596DB5B1D2A1AF0299 /* ScheduleComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleComposerView.swift; sourceTree = "<group>"; };
+		F3049624CA0BD5DBF0FD693D /* QRCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		00B35EFE7F5F8321E6ACD0FF = {
+			isa = PBXGroup;
+			children = (
+				9E518BA8CD5CDA2041F1CAAF /* MitraPersonal */,
+				643CBF5C3681010966FB932B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		10C0D936971BC42BA65712A2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0F55B8FC98A088DCBC8F5822 /* AppState.swift */,
+				82060B2A6232ACAFEC03DCFB /* AudioLiveEngine.swift */,
+				576805489B33B6CC1A7B9E38 /* ContactsService.swift */,
+				AD6781106D44A0C5501AACE8 /* GeminiService.swift */,
+				5C3E589079C902A143022802 /* KeychainStore.swift */,
+				B2122D8FA132E8BBA61C446C /* LocalStore.swift */,
+				4B7744C313B8DDFE71BDEFC1 /* NotificationService.swift */,
+				8DD3EBB0D677C42AAE2340FD /* RelayClient.swift */,
+				A9C3706840646DA903422B64 /* SmartParser.swift */,
+				54B3E0A452EC2FBA59095960 /* SpeechService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4879E9604899E3ACAAB181DB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AED50F138AF73B6B1D5B3062 /* CallsView.swift */,
+				4443E5A4C0A833F5E6AF75F4 /* GeminiLiveView.swift */,
+				B170829FE842E13F277EA8DF /* HomeView.swift */,
+				33F36F6AD7CCAF991D0F0B63 /* LiveCallView.swift */,
+				F3049624CA0BD5DBF0FD693D /* QRCodeView.swift */,
+				639ACCF035CE0195A77BC09D /* RootTabView.swift */,
+				C6188A596DB5B1D2A1AF0299 /* ScheduleComposerView.swift */,
+				C31CF0348A03D4AA7098A2E6 /* SettingsView.swift */,
+				221701107F283E9004F26AE9 /* WhatsAppView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		643CBF5C3681010966FB932B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				168B6B6D1C39C940974A2108 /* MitraPersonal.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7DB9C530800AC24492A27AC7 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				6EA14D4D45B75A6799AC9D57 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		9E518BA8CD5CDA2041F1CAAF /* MitraPersonal */ = {
+			isa = PBXGroup;
+			children = (
+				67143D96ADC9033FB9124CF1 /* Assets.xcassets */,
+				456486997625500AE54E52F3 /* MitraPersonalApp.swift */,
+				D6AA04F73F5A9E168E6607EB /* Models */,
+				10C0D936971BC42BA65712A2 /* Services */,
+				7DB9C530800AC24492A27AC7 /* Theme */,
+				4879E9604899E3ACAAB181DB /* Views */,
+			);
+			path = MitraPersonal;
+			sourceTree = "<group>";
+		};
+		D6AA04F73F5A9E168E6607EB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				771A1152F39A04BC03A92A28 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		967FBBDD68C9B7B759C347CD /* MitraPersonal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCC2A107B2C2B05417423457 /* Build configuration list for PBXNativeTarget "MitraPersonal" */;
+			buildPhases = (
+				A91727B417C6FE1FC2E2E332 /* Sources */,
+				085FA0536613728CCBAE2182 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MitraPersonal;
+			packageProductDependencies = (
+			);
+			productName = MitraPersonal;
+			productReference = 168B6B6D1C39C940974A2108 /* MitraPersonal.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4904570E231D882516CE8385 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					967FBBDD68C9B7B759C347CD = {
+						DevelopmentTeam = DPW6RLZ3RW;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 444CE1A8217D090CB2CA5529 /* Build configuration list for PBXProject "MitraPersonal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 00B35EFE7F5F8321E6ACD0FF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 643CBF5C3681010966FB932B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				967FBBDD68C9B7B759C347CD /* MitraPersonal */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		085FA0536613728CCBAE2182 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53634EF0CA94A5F37DDAF3FE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A91727B417C6FE1FC2E2E332 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35732671C2DA65A5B6F85398 /* AppState.swift in Sources */,
+				35B9D366F2F671D19271ED2E /* AudioLiveEngine.swift in Sources */,
+				271789D335EA5FBA2F3FBD55 /* CallsView.swift in Sources */,
+				19797C59E8136C6C8480A6A7 /* ContactsService.swift in Sources */,
+				B0181BCB67C6C71DD40416BF /* GeminiLiveView.swift in Sources */,
+				663805C5D909B4F0CF80FB5C /* GeminiService.swift in Sources */,
+				F272B8B221E9842C90EB661B /* HomeView.swift in Sources */,
+				78152C095015C47CB209F3DD /* KeychainStore.swift in Sources */,
+				9BCF55A2D46119DD5DFD4DF5 /* LiveCallView.swift in Sources */,
+				6B7D2988ABF3559EE9375FA1 /* LocalStore.swift in Sources */,
+				DB7A26B19BC941EDA292EC27 /* MitraPersonalApp.swift in Sources */,
+				C4B1B37F14AE6E202E371334 /* Models.swift in Sources */,
+				C6EBB9263AC118363928F245 /* NotificationService.swift in Sources */,
+				D1A6BD6F232641189F80C41A /* QRCodeView.swift in Sources */,
+				8054F33CA1DE84003B5AA19E /* RelayClient.swift in Sources */,
+				DD330EEA13F248E2857F4D7A /* RootTabView.swift in Sources */,
+				D6AB18256F47CB45529A8623 /* ScheduleComposerView.swift in Sources */,
+				0E7E10295E789098F61879E1 /* SettingsView.swift in Sources */,
+				6346EC62032E0BD9831AC70B /* SmartParser.swift in Sources */,
+				5B5F174EC6CB79638CA42DE5 /* SpeechService.swift in Sources */,
+				D98C8765ECA9BAB7A5A48580 /* Theme.swift in Sources */,
+				B1E81E5A0585A2B54E4B5B45 /* WhatsAppView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5A5507614A369107F8DCBA5F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = DPW6RLZ3RW;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6D2F1F37D59A791DB4C0BDD4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = DPW6RLZ3RW;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A58D451881B02BEA424AA9FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = MitraPersonal/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ankit.mitrapersonal.app;
+				PRODUCT_NAME = MitraPersonal;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E2AEB5B6BC8CCA3D2AE2E54A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = MitraPersonal/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ankit.mitrapersonal.app;
+				PRODUCT_NAME = MitraPersonal;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		444CE1A8217D090CB2CA5529 /* Build configuration list for PBXProject "MitraPersonal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D2F1F37D59A791DB4C0BDD4 /* Debug */,
+				5A5507614A369107F8DCBA5F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCC2A107B2C2B05417423457 /* Build configuration list for PBXNativeTarget "MitraPersonal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2AEB5B6BC8CCA3D2AE2E54A /* Debug */,
+				A58D451881B02BEA424AA9FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4904570E231D882516CE8385 /* Project object */;
+}

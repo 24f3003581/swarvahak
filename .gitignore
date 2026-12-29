@@ -1,0 +1,57 @@
+# OS & editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Secrets & runtime data (NEVER commit)
+.env
+.env.local
+/data/
+cloud-relay/data/
+bridges/*/data/
+whatsapp-auth/
+**/whatsapp-auth/
+*.key
+*.p12
+*.mobileprovision
+
+# Node / Cloud Relay
+node_modules/
+**/node_modules/
+cloud-relay/dist/
+.wrangler/
+
+# Python Bridges
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+bridges/mac-continuity/native/phone-tap
+
+# iOS / Xcode
+ios/DerivedData*/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Android / Gradle
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.jks
+*.keystore
+
+# Release binaries (uploaded as GitHub Release assets, not committed to git)
+release-assets/
+*.ipa
+*.apk
+SHA256SUMS.txt
+
+# ESP-IDF build artifacts
+bridges/esp32-hfp/build/
+bridges/esp32-hfp/dist/
+bridges/esp32-hfp/sdkconfig
+bridges/esp32-hfp/sdkconfig.old

@@ -1,0 +1,14 @@
+[Unit]
+Description=Mitra Personal Bluetooth HFP Bridge
+After=bluetooth.service ofono.service sound.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/mitra-ai-assistant/bridges/bluetooth-hfp-linux
+ExecStart=/home/pi/mitra-ai-assistant/bridges/bluetooth-hfp-linux/.venv/bin/python -m hfp_bridge.server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

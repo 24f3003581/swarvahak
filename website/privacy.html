@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — SwarVahak</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="nav-wrap"><div class="container"><nav>
+    <a class="brand" href="/"><span class="brand-mark">♪</span><span>SwarVahak</span></a>
+    <div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a class="active" href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </nav></div></div>
+
+  <main class="container doc-body">
+    <h1>Privacy Policy</h1>
+    <p style="color:var(--muted);">Last updated: December 29, 2026</p>
+    <p>SwarVahak is a <strong>local-first, bring-your-own-key</strong> AI call and WhatsApp assistant. We do not operate an advertising backend, do not sell personal data, and do not track you across apps.</p>
+
+    <h2>1. Data Stored Locally</h2>
+    <ul>
+      <li>Scheduled tasks, scripts, contact selections, call transcripts, summaries, and WhatsApp activity logs stay on your iPhone, Android device, or self-hosted bridge folder (<code>data/</code>).</li>
+      <li>API keys (Google Gemini keys and bridge Bearer tokens) are encrypted using <strong>Apple Keychain</strong> on iOS and <strong>Android Keystore (AES-GCM)</strong> on Android.</li>
+    </ul>
+
+    <h2>2. Third-Party Services You Choose to Connect</h2>
+    <ul>
+      <li><strong>Google Gemini / Gemini Live API:</strong> Used directly from your device or bridge only when you supply your own API key.</li>
+      <li><strong>Self-Hosted Bridges:</strong> Your own Mac, Linux/Raspberry Pi, or Classic ESP32 board under your physical control.</li>
+      <li><strong>Optional Cloud Telephony (Plivo / Twilio):</strong> Used only if you explicitly deploy and configure credentials.</li>
+      <li><strong>WhatsApp:</strong> Official deep links (<code>whatsapp://</code> / <code>wa.me</code>) or your self-hosted Baileys linked-device session.</li>
+    </ul>
+
+    <h2>3. Device Permissions</h2>
+    <ul>
+      <li><strong>Contacts:</strong> Used locally to select recipients; your full address book is never uploaded.</li>
+      <li><strong>Microphone &amp; Speech Recognition:</strong> Used for voice command dictation, test simulations, and Gemini Live voice chat.</li>
+      <li><strong>Phone / Telecom / Bluetooth (Android &amp; ESP32):</strong> Used for call-state awareness and HFP/SCO audio routing when enabled.</li>
+      <li><strong>System Audio Recording (macOS Bridge only):</strong> Required by Apple for <code>AudioHardwareCreateProcessTap</code> to read <code>Phone.app</code> audio output locally.</li>
+    </ul>
+
+    <h2>4. India DPDP Act 2023 &amp; Consent</h2>
+    <p>You are responsible for informing recipients and obtaining consent before recording, transcribing, or forwarding their voice/messages to third-party AI APIs under India's Digital Personal Data Protection (DPDP) Act 2023 and applicable local laws.</p>
+
+    <h2>5. Deletion &amp; Contact</h2>
+    <p>Uninstall the app or remove your bridge's <code>data/</code> folder at any time to permanently erase all local records.</p>
+  </main>
+
+  <footer><div class="container footer-row">
+    <span>© 2026 SwarVahak</span>
+    <div class="footer-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/terms">Terms</a></div>
+  </div></footer>
+</body>
+</html>

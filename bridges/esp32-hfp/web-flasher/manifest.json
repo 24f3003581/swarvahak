@@ -1,0 +1,15 @@
+{
+  "name": "SwarVahak ESP32 HFP Bridge",
+  "version": "1.0.0",
+  "funding_url": "https://swarvahak.udaan-visuals.workers.dev",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/bootloader.bin", "offset": 4096 },
+        { "path": "firmware/partition-table.bin", "offset": 32768 },
+        { "path": "firmware/swarvahak_esp32_hfp.bin", "offset": 65536 }
+      ]
+    }
+  ]
+}

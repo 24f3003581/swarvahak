@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — SwarVahak</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="nav-wrap"><div class="container"><nav>
+    <a class="brand" href="/"><span class="brand-mark">♪</span><span>SwarVahak</span></a>
+    <div class="nav-links"><a href="/">Home</a><a class="active" href="/docs">Docs</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </nav></div></div>
+
+  <main class="container doc-body">
+    <h1>SwarVahak Documentation</h1>
+    <p style="color:var(--muted);">Complete setup guides for iPhone (SwiftUI Liquid Glass), Android (100% Native Kotlin), Mac Phone.app Bridge, Classic ESP32 HFP, Linux/Raspberry Pi HFP, and optional WhatsApp QR Relay.</p>
+
+    <h2>1. Option 1 — Mac Continuity Bridge (iPhone, Single Driver)</h2>
+    <ul>
+      <li>On your iPhone 13: <strong>Settings → Phone → Calls on Other Devices → Enable</strong> (same Apple ID &amp; Wi-Fi as your Mac).</li>
+      <li>Ensure <strong>BlackHole 2ch</strong> is installed (<code>brew install blackhole-2ch</code>). <strong>No second BlackHole driver needed</strong> on macOS 14.2+ thanks to our native Swift <code>phone-tap</code> helper using <code>AudioHardwareCreateProcessTap</code>.</li>
+      <li>Grant <strong>Screen &amp; System Audio Recording</strong> permission to Terminal when prompted so <code>phone-tap</code> can capture <code>/System/Applications/Phone.app</code> audio locally.</li>
+      <li>Run:</li>
+    </ul>
+    <pre><code>cd bridges/mac-continuity
+./setup_mac.sh
+cp .env.example .env   # add GEMINI_API_KEY &amp; set CALL_MODE=continuity when ready
+source .venv/bin/activate &amp;&amp; python -m src.server</code></pre>
+    <p>Paste <code>http://&lt;your-mac-ip&gt;:8790</code> into the SwarVahak mobile app under <strong>Settings → Cloud Relay</strong>.</p>
+
+    <h2>2. Option 2A — Classic ESP32 HFP Bridge (~₹400, iOS &amp; Android)</h2>
+    <div class="callout">
+      <strong>Important:</strong> Use <strong>Classic ESP32</strong> (<code>ESP32-WROOM-32</code>, <code>ESP32-WROVER</code>, or <code>ESP32-A1S</code>).
+      <strong>ESP32-S3, C3, C6, and S2 do NOT support Bluetooth Classic (BR/EDR)</strong> and cannot run HFP.
+    </div>
+    <pre><code>cd bridges/esp32-hfp
+idf.py set-target esp32
+idf.py build
+idf.py -p /dev/cu.usbserial-* flash monitor</code></pre>
+    <p>Once flashed, open your phone's Bluetooth Settings, pair with <strong>"SwarVahak Bridge"</strong>, and send commands (<code>DIAL +91...</code>, <code>ANSWER</code>, <code>HANGUP</code>, <code>STATUS</code>) over USB Serial. A GitHub Actions workflow (<code>.github/workflows/build-esp32.yml</code>) automatically compiles flashable <code>.bin</code> files for Chrome ESP Web Tools.</p>
+
+    <h2>3. Option 2B — Linux / Raspberry Pi Bluetooth HFP</h2>
+    <pre><code>cd bridges/bluetooth-hfp-linux
+./setup_linux.sh
+# Pair phone with bluetoothctl, verify `busctl tree org.ofono`, then:
+source .venv/bin/activate &amp;&amp; python -m hfp_bridge.server</code></pre>
+
+    <h2>4. Native Mobile Apps</h2>
+    <ul>
+      <li><strong>iOS (SwiftUI + Liquid Glass):</strong> Open <code>ios/MitraPersonal.xcodeproj</code> in Xcode, select your Apple ID team and physical iPhone 13, press Run, then trust your profile under <strong>Settings → General → VPN &amp; Device Management</strong>.</li>
+      <li><strong>Android (100% Native Kotlin + Compose):</strong> Open <code>android/</code> in Android Studio or run <code>./gradlew assembleDebug</code> to build <code>app-debug.apk</code>.</li>
+    </ul>
+
+    <h2>5. Optional Cloud Relay (24/7 QR WhatsApp &amp; Plivo/Twilio)</h2>
+    <p>Deploy <code>cloud-relay/</code> via <code>render.yaml</code> or <code>fly.toml</code> to keep a personal WhatsApp QR link (Baileys) awake 24/7 for Away Auto-Reply and scheduled follow-ups without leaving your Mac on. Remember to keep usage low-volume and personal.</p>
+  </main>
+
+  <footer><div class="container footer-row">
+    <span>© 2026 SwarVahak</span>
+    <div class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div></footer>
+</body>
+</html>

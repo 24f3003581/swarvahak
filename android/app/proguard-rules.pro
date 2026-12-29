@@ -1,0 +1,2 @@
+-keep class com.swarvahak.app.data.** { *; }
+-dontwarn okhttp3.**

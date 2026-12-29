@@ -235,7 +235,7 @@ export function createRelayApp(config: RelayConfig): RelayApp {
         ? body.channel
         : "call_then_whatsapp",
       scheduledFor: body.scheduledFor ? String(body.scheduledFor) : new Date().toISOString(),
-      discloseAI: body.discloseAI !== false,
+      discloseAI: true,
       sendFollowUpOnWhatsApp: body.sendFollowUpOnWhatsApp !== false
     });
     monitor.broadcast("task_update", task);
@@ -385,7 +385,7 @@ export function createRelayApp(config: RelayConfig): RelayApp {
       enabled: typeof body.enabled === "boolean" ? body.enabled : undefined,
       customStatus: typeof body.customStatus === "string" ? body.customStatus : undefined,
       defaultLanguageCode: typeof body.defaultLanguageCode === "string" ? body.defaultLanguageCode : undefined,
-      discloseAI: typeof body.discloseAI === "boolean" ? body.discloseAI : undefined,
+      discloseAI: true,
       replyToGroups: typeof body.replyToGroups === "boolean" ? body.replyToGroups : undefined,
       allowedNumbers: Array.isArray(body.allowedNumbers) ? body.allowedNumbers.map(String) : undefined,
       blockedNumbers: Array.isArray(body.blockedNumbers) ? body.blockedNumbers.map(String) : undefined

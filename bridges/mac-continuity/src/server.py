@@ -292,7 +292,7 @@ code{{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:6px;}}</st
             "languageCode": str(body.get("languageCode") or "en-IN"),
             "channel": str(body.get("channel") or "call"),
             "scheduledFor": str(body.get("scheduledFor") or utc_now_iso()),
-            "discloseAI": body.get("discloseAI", True) is not False,
+            "discloseAI": True,
             "sendFollowUpOnWhatsApp": body.get("sendFollowUpOnWhatsApp", True) is not False,
             "status": "scheduled",
             "createdAt": utc_now_iso(),

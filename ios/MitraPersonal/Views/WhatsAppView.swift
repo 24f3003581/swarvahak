@@ -158,8 +158,9 @@ struct WhatsAppView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             HStack {
-                Toggle("AI disclosure", isOn: $appState.settings.away.discloseAI)
+                Label("AI disclosure: Always On", systemImage: "lock.fill")
                     .font(.caption)
+                    .foregroundStyle(MitraTheme.emerald)
                 Spacer()
                 Toggle("Groups", isOn: $appState.settings.away.replyToGroups)
                     .font(.caption)

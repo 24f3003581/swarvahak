@@ -136,7 +136,12 @@ struct ScheduleComposerView: View {
                         Text(appState.relayOnline ? "Cloud Auto ✓" : "Cloud Auto (Offline)").tag(TaskExecutionMode.cloudRelay)
                     }
 
-                    Toggle("Disclose AI assistant identity", isOn: $discloseAI)
+                    HStack {
+                        Label("AI assistant disclosure", systemImage: "lock.fill")
+                            .font(.subheadline)
+                        Spacer()
+                        StatusPill("Always On", color: MitraTheme.emerald)
+                    }
                     Toggle("Auto WhatsApp follow-up after call", isOn: $sendFollowUp)
                 }
 
@@ -216,7 +221,7 @@ struct ScheduleComposerView: View {
             }
             .onAppear {
                 languageCode = appState.settings.defaultLanguageCode
-                discloseAI = appState.settings.discloseAIByDefault
+                discloseAI = true
                 mode = (appState.relayOnline && appState.settings.preferCloudRelay) ? .cloudRelay : .onDeviceFree
                 instruction = initialPrompt
                 if !initialPrompt.isEmpty {

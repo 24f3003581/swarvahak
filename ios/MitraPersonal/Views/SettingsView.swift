@@ -23,7 +23,12 @@ struct SettingsView: View {
                             Text("\(lang.label) (\(lang.nativeName))").tag(lang.code)
                         }
                     }
-                    Toggle("Always disclose AI assistant identity", isOn: $appState.settings.discloseAIByDefault)
+                    HStack {
+                        Label("AI assistant disclosure", systemImage: "lock.fill")
+                            .font(.subheadline)
+                        Spacer()
+                        StatusPill("Always On", color: MitraTheme.emerald)
+                    }
                 }
 
                 Section {
@@ -75,7 +80,7 @@ struct SettingsView: View {
                             recipientName: "Rahul",
                             message: "come to Starbucks at 6pm onwards for a meeting",
                             languageCode: appState.settings.defaultLanguageCode,
-                            discloseAI: appState.settings.discloseAIByDefault
+                            discloseAI: true
                         )
                         appState.speech.speak(
                             sample,

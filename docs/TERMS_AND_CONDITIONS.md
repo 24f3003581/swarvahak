@@ -8,8 +8,8 @@ By downloading, installing, or self-hosting SwarVahak (iOS app, Android app, Mac
 - SwarVahak is provided for **lawful, personal, consented communication** (reminders, scheduling, personal assistance with friends, family, and consenting contacts).
 - You must **never** use SwarVahak for spam, unsolicited telemarketing, robocalling, harassment, impersonation, OTP interception, or fraud.
 
-## 2. Mandatory AI Disclosure
-Whenever SwarVahak speaks or texts on your behalf, you agree to keep **AI Assistant Disclosure enabled** (e.g., *"I am [Name]'s AI call assistant..."*) so recipients know they are interacting with an AI assistant.
+## 2. Mandatory Always-On AI Disclosure
+SwarVahak enforces **AI Assistant Disclosure permanently** — there is no toggle or setting to turn it off. Every AI-initiated call, script, and auto-reply introduces itself as an AI assistant (e.g., *"I am [Name]'s AI call assistant..."*) so recipients clearly understand they are interacting with an AI assistant. You must not modify the software to remove or bypass this disclosure.
 
 ## 3. Telecom & Regulatory Compliance (India TRAI / Global)
 - **India:** Automated/AI-driven voice calls may be regulated under TRAI Unsolicited Commercial Communication (UCC), A2P, and DLT frameworks. You are solely responsible for ensuring your use complies with Indian telecom laws and your mobile carrier's Terms of Service.

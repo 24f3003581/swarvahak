@@ -8,66 +8,137 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Documentation — SwarVahak" />
-  <meta property="og:description" content="Setup guides for Mac Phone.app Continuity, Classic ESP32 HFP, Linux/Pi HFP, SwiftUI iOS, Native Kotlin Android, and WhatsApp QR Relay." />
+  <meta property="og:description" content="Setup guides for Mac Phone.app Process Tap, Classic ESP32 HFP, Linux/Pi HFP, SwiftUI iOS, Native Kotlin Android, and WhatsApp QR Relay." />
   <meta property="og:url" content="https://swarvahak.pages.dev/docs" />
   <meta property="og:image" content="https://swarvahak.pages.dev/og-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SwarVahak" />
   <meta name="twitter:image" content="https://swarvahak.pages.dev/og-banner.jpg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="nav-wrap"><div class="container"><nav>
-    <a class="brand" href="/"><img src="/favicon.png" alt="SwarVahak" width="32" height="32" style="border-radius:9px;display:block;"/><span>SwarVahak</span></a>
-    <div class="nav-links"><a href="/">Home</a><a class="active" href="/docs">Docs</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
-  </nav></div></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <a class="brand" href="/"><img src="/favicon.png" alt="SwarVahak" width="34" height="34" /><span>SwarVahak</span></a>
+        <div class="nav-center">
+          <a href="/">Home</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#api">API</a>
+          <a href="/#downloads">Downloads</a>
+          <a class="active" href="/docs">Docs</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </div>
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="icon-btn" href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+          <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer"><a href="/">Home</a><a href="/docs">Docs</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
 
-  <main class="container doc-body">
-    <h1>SwarVahak Documentation</h1>
-    <p style="color:var(--muted);">Complete setup guides for iPhone (SwiftUI Liquid Glass), Android (100% Native Kotlin), Mac Phone.app Bridge, Classic ESP32 HFP, Linux/Raspberry Pi HFP, and optional WhatsApp QR Relay.</p>
+  <main class="container doc-layout">
+    <aside class="doc-toc" aria-label="Documentation sections">
+      <a href="#mac">1. Mac Phone.app Tap</a>
+      <a href="#esp32">2. Classic ESP32 HFP</a>
+      <a href="#linux">3. Linux / Pi HFP</a>
+      <a href="#protocol">4. Serial &amp; Frame Protocol</a>
+      <a href="#apps">5. Mobile Apps</a>
+      <a href="#relay">6. Cloud Relay</a>
+      <a href="#api-ref">7. Shared REST API</a>
+    </aside>
 
-    <h2>1. Option 1 — Mac Continuity Bridge (iPhone, Single Driver)</h2>
-    <ul>
-      <li>On your iPhone 13: <strong>Settings → Phone → Calls on Other Devices → Enable</strong> (same Apple ID &amp; Wi-Fi as your Mac).</li>
-      <li>Ensure <strong>BlackHole 2ch</strong> is installed (<code>brew install blackhole-2ch</code>). <strong>No second BlackHole driver needed</strong> on macOS 14.2+ thanks to our native Swift <code>phone-tap</code> helper using <code>AudioHardwareCreateProcessTap</code>.</li>
-      <li>Grant <strong>Screen &amp; System Audio Recording</strong> permission to Terminal when prompted so <code>phone-tap</code> can capture <code>/System/Applications/Phone.app</code> audio locally.</li>
-      <li>Run:</li>
-    </ul>
-    <pre><code>cd bridges/mac-continuity
+    <article class="doc-body">
+      <span class="section-eyebrow">Engineering Guide · v1.0.0</span>
+      <h1>SwarVahak Documentation</h1>
+      <p style="color:var(--muted);">Complete setup guides for native SwiftUI (iOS), 100% native Kotlin (Android), macOS <code>Phone.app</code> Process Tap, Classic ESP32 HFP firmware, Linux/Raspberry Pi HFP, and optional WhatsApp QR Relay.</p>
+
+      <h2 id="mac">1. Option 1 — Mac Continuity Bridge (iPhone, Single Driver)</h2>
+      <ul>
+        <li>On your iPhone 13: <strong>Settings → Phone → Calls on Other Devices → Enable</strong> (same Apple ID &amp; Wi-Fi as your Mac).</li>
+        <li>Install <strong>BlackHole 2ch</strong> once (<code>brew install blackhole-2ch</code>). <strong>No second BlackHole driver needed</strong> on macOS 14.2+ (verified on macOS 27.3.1) thanks to <code>native/phone-tap</code> using <code>AudioHardwareCreateProcessTap</code>.</li>
+        <li>Grant <strong>Screen &amp; System Audio Recording</strong> permission to Terminal when prompted so <code>phone-tap</code> captures <code>/System/Applications/Phone.app</code> output locally.</li>
+      </ul>
+      <div class="code-shell">
+        <div class="code-bar"><span>Terminal</span><button class="copy-btn" data-copy-target="d-mac" type="button">Copy</button></div>
+        <pre><code id="d-mac">cd bridges/mac-continuity
 ./setup_mac.sh
 cp .env.example .env   # add GEMINI_API_KEY &amp; set CALL_MODE=continuity when ready
 source .venv/bin/activate &amp;&amp; python -m src.server</code></pre>
-    <p>Paste <code>http://&lt;your-mac-ip&gt;:8790</code> into the SwarVahak mobile app under <strong>Settings → Cloud Relay</strong>.</p>
+      </div>
+      <p style="margin-top:12px;">Point the SwarVahak mobile app under <strong>Settings → Cloud Relay</strong> to <code>http://&lt;your-mac-ip&gt;:8790</code>.</p>
 
-    <h2>2. Option 2A — Classic ESP32 HFP Bridge (~₹400, iOS &amp; Android)</h2>
-    <div class="callout">
-      <strong>Important:</strong> Use <strong>Classic ESP32</strong> (<code>ESP32-WROOM-32</code>, <code>ESP32-WROVER</code>, or <code>ESP32-A1S</code>).
-      <strong>ESP32-S3, C3, C6, and S2 do NOT support Bluetooth Classic (BR/EDR)</strong> and cannot run HFP.
-    </div>
-    <pre><code>cd bridges/esp32-hfp
+      <h2 id="esp32">2. Option 2A — Classic ESP32 HFP Bridge (~₹400, iOS &amp; Android)</h2>
+      <div class="callout">
+        <strong>Silicon Requirement:</strong> Use <strong>Classic ESP32</strong> (<code>ESP32-WROOM-32</code>, <code>ESP32-WROVER</code>, or <code>ESP32-A1S</code>).
+        <strong>ESP32-S3, C3, C6, and S2 lack Bluetooth Classic (BR/EDR)</strong> and cannot run HFP.
+      </div>
+      <div class="code-shell">
+        <div class="code-bar"><span>ESP-IDF v5.x</span><button class="copy-btn" data-copy-target="d-esp" type="button">Copy</button></div>
+        <pre><code id="d-esp">cd bridges/esp32-hfp
 idf.py set-target esp32
 idf.py build
 idf.py -p /dev/cu.usbserial-* flash monitor</code></pre>
-    <p>Once flashed, open your phone's Bluetooth Settings, pair with <strong>"SwarVahak Bridge"</strong>, and send commands (<code>DIAL +91...</code>, <code>ANSWER</code>, <code>HANGUP</code>, <code>STATUS</code>) over USB Serial. A GitHub Actions workflow (<code>.github/workflows/build-esp32.yml</code>) automatically compiles flashable <code>.bin</code> files for Chrome ESP Web Tools.</p>
+      </div>
+      <p style="margin-top:12px;">A GitHub Actions workflow (<code>.github/workflows/build-esp32.yml</code>) compiles flashable <code>.bin</code> artifacts automatically for Chrome ESP Web Tools (<code>bridges/esp32-hfp/web-flasher/manifest.json</code>).</p>
 
-    <h2>3. Option 2B — Linux / Raspberry Pi Bluetooth HFP</h2>
-    <pre><code>cd bridges/bluetooth-hfp-linux
+      <h2 id="linux">3. Option 2B — Linux / Raspberry Pi Bluetooth HFP</h2>
+      <div class="code-shell">
+        <div class="code-bar"><span>Raspberry Pi OS / Ubuntu</span><button class="copy-btn" data-copy-target="d-linux" type="button">Copy</button></div>
+        <pre><code id="d-linux">cd bridges/bluetooth-hfp-linux
 ./setup_linux.sh
-# Pair phone with bluetoothctl, verify `busctl tree org.ofono`, then:
+# pair phone with bluetoothctl, verify `busctl tree org.ofono`, then:
 source .venv/bin/activate &amp;&amp; python -m hfp_bridge.server</code></pre>
+      </div>
 
-    <h2>4. Native Mobile Apps</h2>
-    <ul>
-      <li><strong>iOS (SwiftUI + Liquid Glass):</strong> Open <code>ios/MitraPersonal.xcodeproj</code> in Xcode, select your Apple ID team and physical iPhone 13, press Run, then trust your profile under <strong>Settings → General → VPN &amp; Device Management</strong>.</li>
-      <li><strong>Android (100% Native Kotlin + Compose):</strong> Open <code>android/</code> in Android Studio or run <code>./gradlew assembleDebug</code> to build <code>app-debug.apk</code>.</li>
-    </ul>
+      <h2 id="protocol">4. ESP32 USB-Serial &amp; Audio Frame Protocol</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Direction</th><th>Format</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Host → ESP32</td><td><code>DIAL +919876543210\n</code></td><td>Places outbound call over paired phone SIM via HFP</td></tr>
+            <tr><td>Host → ESP32</td><td><code>ANSWER\n</code> / <code>HANGUP\n</code> / <code>STATUS\n</code></td><td>Answers, rejects/ends, or queries SLC/audio state</td></tr>
+            <tr><td>ESP32 → Host (Events)</td><td><code>{"event":"slc_connected","detail":"ready_to_dial"}</code></td><td>JSON lines for <code>paired</code>, <code>ring</code>, <code>caller_id</code>, <code>call_state</code></td></tr>
+            <tr><td>ESP32 → Host (Audio)</td><td><code>[0xA5, 0x5A, len_lo, len_hi, ...pcm]</code></td><td>Framed HCI SCO audio (<code>mSBC 16kHz</code> / <code>CVSD 8kHz</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-    <h2>5. Optional Cloud Relay (24/7 QR WhatsApp &amp; Plivo/Twilio)</h2>
-    <p>Deploy <code>cloud-relay/</code> via <code>render.yaml</code> or <code>fly.toml</code> to keep a personal WhatsApp QR link (Baileys) awake 24/7 for Away Auto-Reply and scheduled follow-ups without leaving your Mac on. Remember to keep usage low-volume and personal.</p>
+      <h2 id="apps">5. Native Mobile Apps</h2>
+      <ul>
+        <li><strong>iOS (SwiftUI + Liquid Glass):</strong> Open <code>ios/MitraPersonal.xcodeproj</code> in Xcode, pick your Apple ID team and physical iPhone 13, press Run, then trust your profile under <strong>Settings → General → VPN &amp; Device Management</strong>. Or sideload <code>SwarVahak-v1.0.0-b1-iOS.ipa</code> with AltStore Classic / SideStore.</li>
+        <li><strong>Android (100% Native Kotlin + Compose):</strong> Install <code>SwarVahak-v1.0.0-universal.apk</code> directly or open <code>android/</code> in Android Studio. Uses <code>InCallService</code>, <code>CallBridgeForegroundService</code>, <code>AlarmManager</code>, and Android Keystore <code>AES-GCM</code>.</li>
+      </ul>
+
+      <h2 id="relay">6. Optional Cloud Relay (24/7 QR WhatsApp &amp; Plivo/Twilio)</h2>
+      <p>Deploy <code>cloud-relay/</code> via <code>render.yaml</code> or <code>fly.toml</code> to keep a personal WhatsApp QR link (Baileys) awake 24/7 for Away Auto-Reply and scheduled follow-ups without leaving your Mac on. Keep usage strictly personal and low-volume.</p>
+
+      <h2 id="api-ref">7. Shared REST &amp; WebSocket API</h2>
+      <ul>
+        <li><code>GET /api/health</code> — Public preflight (provider, WhatsApp state, Gemini key status)</li>
+        <li><code>GET /api/preflight</code> — macOS audio buses, <code>Phone.app</code>, <code>phone-tap</code> binary status</li>
+        <li><code>GET / POST /api/tasks</code> &amp; <code>DELETE /api/tasks/:id</code> — Scheduled calls &amp; WhatsApp tasks (AI disclosure locked <code>true</code>)</li>
+        <li><code>GET /api/calls</code>, <code>POST /api/calls/start</code>, <code>POST /api/calls/:id/whisper</code>, <code>POST /api/calls/:id/end</code></li>
+        <li><code>GET /api/whatsapp/status</code> &amp; <code>PUT /api/whatsapp/away</code></li>
+        <li><code>WS /ws/monitor?token=&lt;RELAY_API_KEY&gt;</code> — Realtime transcript &amp; call state stream</li>
+      </ul>
+    </article>
   </main>
 
-  <footer><div class="container footer-row">
-    <span>© 2026 SwarVahak</span>
-    <div class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  <footer><div class="container footer-grid">
+    <div>© 2026 SwarVahak · <span class="pill-locked" style="padding:2px 8px;font-size:0.7rem;">AI Disclosure Locked ON</span></div>
+    <div class="footer-links">
+      <a href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer">@SwarVahak</a>
+      <a href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/SwarVahak" target="_blank" rel="noopener noreferrer">Org</a>
+      <a href="https://www.reddit.com/user/SpiritualAnkit/" target="_blank" rel="noopener noreferrer">Reddit</a>
+      <a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
   </div></footer>
+  <script src="/app.js"></script>
 </body>
 </html>

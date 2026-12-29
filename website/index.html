@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SwarVahak — Your Own SIM. Your Own Voice AI. Zero Subscriptions.</title>
-  <meta name="description" content="Zero-subscription, own-SIM AI call and WhatsApp assistant for iPhone (SwiftUI Liquid Glass) and Android (100% Native Kotlin) powered by Mac Phone.app Continuity, Classic ESP32 Bluetooth HFP, and Gemini Live." />
+  <title>SwarVahak — Zero-Twilio Voice AI on Your Own SIM</title>
+  <meta name="description" content="Zero-subscription, own-SIM AI call and WhatsApp assistant for iPhone (SwiftUI Liquid Glass) and Android (100% Native Kotlin), powered by macOS Phone.app Process Tap, Classic ESP32 Bluetooth HFP, and Gemini Live." />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SwarVahak" />
   <meta property="og:title" content="SwarVahak — Your Own SIM. Your Own Voice AI. Zero Subscriptions." />
-  <meta property="og:description" content="Bridge live iPhone/Android SIM calls to Voice AI with Mac Phone.app Continuity or a ₹400 Classic ESP32 HFP relay — zero Twilio, zero virtual numbers." />
+  <meta property="og:description" content="Bridge live iPhone &amp; Android SIM calls to Voice AI via macOS Phone.app Process Tap or a ₹400 Classic ESP32 HFP relay — zero Twilio, always-on AI disclosure." />
   <meta property="og:url" content="https://swarvahak.pages.dev/" />
   <meta property="og:image" content="https://swarvahak.pages.dev/og-banner.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -18,128 +18,457 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@SwarVahak" />
   <meta name="twitter:title" content="SwarVahak — Zero-Twilio Voice AI on Your Own SIM" />
-  <meta name="twitter:description" content="Bridge live iPhone/Android SIM calls to Voice AI via Mac Continuity or a ₹400 Classic ESP32 HFP relay." />
+  <meta name="twitter:description" content="macOS Phone.app Continuity + Classic ESP32 HFP + SwiftUI Liquid Glass + 100% Native Kotlin Android." />
   <meta name="twitter:image" content="https://swarvahak.pages.dev/og-banner.jpg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <div class="nav-wrap">
     <div class="container">
       <nav>
         <a class="brand" href="/">
-          <img src="/favicon.png" alt="SwarVahak" width="34" height="34" style="border-radius:10px;display:block;box-shadow:0 6px 20px rgba(16,185,129,0.28);" />
+          <img src="/favicon.png" alt="SwarVahak logo" width="34" height="34" />
           <span>SwarVahak</span>
         </a>
-        <div class="nav-links">
-          <a href="#how">How it Works</a>
+        <div class="nav-center">
+          <a href="#architecture">Architecture</a>
+          <a href="#api">API</a>
+          <a href="#demo">Voice Lab</a>
           <a href="#compare">Compare</a>
-          <a href="#demo">Live Demo</a>
+          <a href="#downloads">Downloads</a>
           <a href="/docs">Docs</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
         </div>
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer" aria-label="SwarVahak on X" title="@SwarVahak on X">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer" aria-label="SwarVahak on GitHub" title="GitHub Repository">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </nav>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#architecture">Architecture</a>
+      <a href="#api">Bridge API</a>
+      <a href="#demo">Voice Lab</a>
+      <a href="#compare">Compare</a>
+      <a href="#downloads">Downloads</a>
+      <a href="/docs">Documentation</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms &amp; Conditions</a>
     </div>
   </div>
 
   <main class="container">
+    <!-- ==================== HERO ==================== -->
     <section class="hero">
-      <span class="pill">● SwarVahak v1.0 · Own-SIM AI Assistant for India &amp; Global</span>
-      <h1>Your own SIM.<br/><span class="grad-text">Your own voice AI.</span><br/>Zero subscriptions.</h1>
+      <span class="pill"><span class="pill-dot"></span>v1.0.0 Open Source · Built for Own-SIM Voice AI</span>
+      <h1>Your own SIM.<br /><span class="grad-text">Your own voice AI.</span><br />Zero subscriptions.</h1>
       <p class="subtitle">
-        Schedule calls in English, Hindi, Hinglish, Tamil &amp; more. SwarVahak pilots your existing mobile plan using
-        <strong>Mac Phone.app Continuity</strong> or a <strong>₹400 Classic ESP32 HFP bridge</strong> — paired with
-        <strong>native SwiftUI (Liquid Glass)</strong> and <strong>100% native Kotlin Android</strong> apps plus WhatsApp.
+        Bridge live cellular calls to Voice AI over your existing Jio, Airtel, or global mobile plan using
+        <strong>macOS Phone.app Process Tap</strong> or a <strong>₹400 Classic ESP32 HFP relay</strong> —
+        controlled by <strong>native SwiftUI (Liquid Glass)</strong> and <strong>100% native Kotlin Android</strong> apps.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/24f3003581/swarvahak/releases/latest">Download v1.0.0 (APK &amp; IPA)</a>
-        <a class="btn btn-glass" href="/docs">Read Setup Guides</a>
-        <a class="btn btn-glass" href="#demo">Hear Voice Demo</a>
+        <a class="btn btn-primary" href="#downloads">Download v1.0.0 (APK &amp; IPA)</a>
+        <a class="btn btn-glass" href="/docs">Setup Guides</a>
+        <a class="btn btn-glass" href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer">View Source</a>
       </div>
-      <div class="hero-showcase" style="margin:36px auto 0;max-width:960px;">
-        <img src="/og-banner.jpg" alt="SwarVahak — Zero-Twilio Voice AI on your own SIM via Mac Continuity &amp; Classic ESP32" width="1200" height="630" style="width:100%;height:auto;border-radius:22px;border:1px solid rgba(255,255,255,0.14);box-shadow:0 24px 64px rgba(0,0,0,0.55);display:block;" />
+      <div class="hero-meta">
+        <a href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer">@SwarVahak on X</a>
+        <span>·</span>
+        <a href="https://github.com/SwarVahak" target="_blank" rel="noopener noreferrer">github.com/SwarVahak</a>
+        <span>·</span>
+        <a href="https://www.reddit.com/r/esp32/comments/1ywleb8/i_turned_a_400_5_esp32_into_a_bluetooth_hfp/" target="_blank" rel="noopener noreferrer">r/esp32</a>
+        <span>·</span>
+        <a href="https://www.reddit.com/r/developersIndia/comments/1ywlf8p/built_a_zerotwilio_voice_ai_call_assistant_for/" target="_blank" rel="noopener noreferrer">r/developersIndia</a>
+        <span>·</span>
+        <a href="https://www.reddit.com/r/SideProject/comments/1ywlfsb/i_built_a_zerosubscription_voice_ai_call/" target="_blank" rel="noopener noreferrer">r/SideProject</a>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-stage-inner">
+          <img src="/hero-banner.jpg" alt="SwarVahak — Zero-Twilio Voice AI on your own SIM bridging cellular phone audio to Classic ESP32 and Mac Continuity" width="1344" height="756" fetchpriority="high" />
+          <div class="hero-stage-overlay" aria-hidden="true"></div>
+          <div class="hero-chip-bar">
+            <span class="spec-chip">CoreAudio Process Tap</span>
+            <span class="spec-chip">HFP mSBC 16kHz / CVSD 8kHz</span>
+            <span class="spec-chip">Gemini Live 16kHz↔24kHz PCM</span>
+            <span class="spec-chip">Always-On AI Disclosure</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric"><div class="metric-val">₹0</div><div class="metric-lbl">Monthly VoIP fee</div></div>
+        <div class="metric"><div class="metric-val">1 Driver</div><div class="metric-lbl">macOS 14.2+ (BlackHole 2ch)</div></div>
+        <div class="metric"><div class="metric-val">~₹400</div><div class="metric-lbl">Classic ESP32 board</div></div>
+        <div class="metric"><div class="metric-val">16/24 kHz</div><div class="metric-lbl">Gemini Live PCM bridge</div></div>
+        <div class="metric"><div class="metric-val">2.1 MB</div><div class="metric-lbl">Release iOS IPA</div></div>
+        <div class="metric"><div class="metric-val">9.7 MB</div><div class="metric-lbl">Native Kotlin APK</div></div>
       </div>
     </section>
 
-    <section id="how">
-      <h2 class="section-title">How SwarVahak Works Without Twilio</h2>
-      <p class="section-sub">Apple &amp; modern Android block apps from injecting AI audio straight into a live cellular call. SwarVahak turns your own phone into the carrier radio using two zero-subscription bridges.</p>
+    <!-- ==================== ARCHITECTURE PIPELINE ==================== -->
+    <section id="architecture" class="reveal">
+      <span class="section-eyebrow">Signal &amp; Audio Architecture</span>
+      <h2 class="section-title">How SwarVahak Bypasses Twilio &amp; OS Lockdowns</h2>
+      <p class="section-sub">iOS and modern Android strictly sandbox cellular baseband audio. Instead of fighting the OS or renting virtual numbers, SwarVahak keeps your SIM active as the radio and bridges two-way PCM audio locally over documented interfaces.</p>
 
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="tab-mac">Mac Phone.app Bridge (iPhone)</button>
-        <button class="tab-btn" data-tab="tab-esp">₹400 ESP32 HFP Bridge (iOS &amp; Android)</button>
-        <button class="tab-btn" data-tab="tab-apps">Native iOS &amp; Kotlin Android</button>
-        <button class="tab-btn" data-tab="tab-wa">WhatsApp Assistant</button>
+      <div class="tabs" data-tab-group="arch-panels" role="tablist">
+        <button class="tab-btn active" data-tab="arch-mac">Option 1 · Mac Phone.app Tap</button>
+        <button class="tab-btn" data-tab="arch-esp">Option 2A · Classic ESP32 HFP</button>
+        <button class="tab-btn" data-tab="arch-linux">Option 2B · Linux / Pi HFP</button>
+        <button class="tab-btn" data-tab="arch-wa">WhatsApp QR Relay</button>
       </div>
 
-      <div class="glass tab-panel active" id="tab-mac">
-        <h3>Mac Continuity Bridge — Single Virtual Driver</h3>
-        <p>Enable <strong>Calls on Other Devices</strong> on your iPhone 13. On macOS 14.2+ (tested on macOS 27.3.1), SwarVahak dials through <code>/System/Applications/Phone.app</code>, taps caller audio silently via native CoreAudio <code>AudioHardwareCreateProcessTap</code> (<code>phone-tap</code>), and sends AI speech into <code>Phone.app</code>'s microphone via a single <strong>BlackHole 2ch</strong> bus.</p>
-        <pre><code>cd bridges/mac-continuity
+      <div id="arch-panels">
+        <!-- Panel: Mac Continuity -->
+        <div class="glass tab-panel active" id="arch-mac">
+          <div class="glass-header">
+            <div>
+              <h3 style="margin:0;">macOS Continuity + CoreAudio Process Tap</h3>
+              <span style="color:var(--muted);font-size:0.88rem;">Single virtual driver — captures <code>/System/Applications/Phone.app</code> directly in software.</span>
+            </div>
+            <span class="badge badge-emerald">VERIFIED · macOS 27.3.1</span>
+          </div>
+
+          <div class="pipeline">
+            <div class="p-node accent-amber">
+              <span class="p-step">Carrier Radio</span>
+              <span class="p-title">iPhone 13 SIM</span>
+              <span class="p-sub">Calls on Other Devices</span>
+            </div>
+            <div class="p-arrow"><span>Wi-Fi Continuity</span><div class="p-rail"></div><span>Phone.app</span></div>
+            <div class="p-node accent-cyan">
+              <span class="p-step">Tap &amp; Mic Bus</span>
+              <span class="p-title">phone-tap + BH 2ch</span>
+              <span class="p-sub">Process Tap · 16kHz</span>
+            </div>
+            <div class="p-arrow"><span>PCM16 / WS</span><div class="p-rail"></div><span>Whisper Inject</span></div>
+            <div class="p-node accent-emerald">
+              <span class="p-step">Voice Engine</span>
+              <span class="p-title">Gemini Live / say</span>
+              <span class="p-sub">16kHz in · 24kHz out</span>
+            </div>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-kv"><div class="spec-k">Capture API</div><div class="spec-v">AudioHardwareCreateProcessTap</div></div>
+            <div class="spec-kv"><div class="spec-k">Mic Return Bus</div><div class="spec-v">BlackHole 2ch (only 1 driver)</div></div>
+            <div class="spec-kv"><div class="spec-k">Offline TTS</div><div class="spec-v">Aman / Rishi / Tara / Lekha</div></div>
+            <div class="spec-kv"><div class="spec-k">Bridge Port</div><div class="spec-v">HTTP + WS :8790</div></div>
+          </div>
+
+          <div class="code-shell">
+            <div class="code-bar"><span>bridges/mac-continuity/setup_mac.sh</span><button class="copy-btn" data-copy-target="cmd-mac" type="button">Copy</button></div>
+            <pre><code id="cmd-mac">cd bridges/mac-continuity
 ./setup_mac.sh
+cp .env.example .env   # add GEMINI_API_KEY &amp; CALL_MODE=continuity
 source .venv/bin/activate &amp;&amp; python -m src.server</code></pre>
-        <p style="color:var(--muted);font-size:0.9rem;">Works with <strong>Gemini Live API</strong> (free Google AI Studio tier) or <strong>100% offline free macOS voices</strong> (<code>Aman</code>, <code>Rishi</code>, <code>Tara</code>, <code>Lekha</code>).</p>
-      </div>
-
-      <div class="glass tab-panel" id="tab-esp">
-        <h3>Classic ESP32 Bluetooth HFP Bridge (~₹400)</h3>
-        <p>Flash a standard <strong>ESP32-WROOM-32 / WROVER</strong> board so it appears in your phone's Bluetooth settings as <strong>"SwarVahak Bridge"</strong>. Both iPhone and Android route two-way call audio over HFP (<code>mSBC 16kHz</code> / <code>CVSD 8kHz</code>) and accept <code>DIAL</code>, <code>ANSWER</code>, and <code>HANGUP</code> commands.</p>
-        <div class="callout">
-          <strong>Hardware Warning:</strong> Use a <strong>Classic ESP32</strong> (<code>ESP32-WROOM-32</code>, <code>WROVER</code>, or <code>A1S</code>).
-          <strong>ESP32-S3, C3, C6, and S2 do NOT support Bluetooth Classic (BR/EDR)</strong> and cannot run HFP.
-        </div>
-        <p style="color:var(--muted);font-size:0.92rem;">Web Flasher manifest included at <code>bridges/esp32-hfp/web-flasher/manifest.json</code>. Push to GitHub to run the included ESP-IDF v5.3.1 GitHub Action and generate browser-flashable <code>.bin</code> files.</p>
-      </div>
-
-      <div class="glass tab-panel" id="tab-apps">
-        <div class="grid-2">
-          <div>
-            <h3>iOS — Native SwiftUI + Liquid Glass</h3>
-            <p>Lightweight, zero-bloat SwiftUI app designed for iPhone 13 (iOS 17–27). Adopts native iOS 26/27 <code>.glassEffect()</code> with graceful material fallback, Keychain secret storage, free <code>AVSpeechSynthesizer</code> TTS, Gemini Live WebSocket studio, live Whisper, and Contacts scheduling.</p>
-          </div>
-          <div>
-            <h3>Android — 100% Native Kotlin</h3>
-            <p>Zero Flutter or React Native bridge overhead. Built with Kotlin, Jetpack Compose, Material 3, native <code>android.telecom.InCallService</code>, Foreground Service Bluetooth HFP/SCO routing, <code>AlarmManager</code> reminders, Android Keystore AES-GCM encryption, and free offline <code>TextToSpeech</code>.</p>
           </div>
         </div>
-      </div>
 
-      <div class="glass tab-panel" id="tab-wa">
-        <h3>WhatsApp Scheduling &amp; Away Auto-Reply</h3>
-        <p>Every scheduled call includes a tailored WhatsApp message &amp; post-call follow-up. Send in 1 tap straight from <code>whatsapp://</code> deep links on iPhone/Android (zero setup, zero risk), or deploy the optional <code>cloud-relay/</code> Baileys linked-device service for 24/7 QR-paired WhatsApp Away Auto-Reply with allowlists, blocklists, and rate limiting.</p>
+        <!-- Panel: Classic ESP32 HFP -->
+        <div class="glass tab-panel" id="arch-esp">
+          <div class="glass-header">
+            <div>
+              <h3 style="margin:0;">Classic ESP32 Bluetooth HFP Client Firmware</h3>
+              <span style="color:var(--muted);font-size:0.88rem;">Pairs as <code>"SwarVahak Bridge"</code> headset — works wirelessly with both iPhone &amp; Android.</span>
+            </div>
+            <span class="badge badge-amber">ESP-IDF v5.3.1 CI</span>
+          </div>
+
+          <div class="pipeline">
+            <div class="p-node accent-amber">
+              <span class="p-step">Phone AG</span>
+              <span class="p-title">iOS / Android SIM</span>
+              <span class="p-sub">BT Classic BR/EDR</span>
+            </div>
+            <div class="p-arrow"><span>HFP 1.7 / SCO</span><div class="p-rail"></div><span>AT Control</span></div>
+            <div class="p-node accent-cyan">
+              <span class="p-step">Hardware Bridge</span>
+              <span class="p-title">ESP32-WROOM-32</span>
+              <span class="p-sub">mSBC 16kHz / CVSD 8kHz</span>
+            </div>
+            <div class="p-arrow"><span>0xA5 0x5A Frame</span><div class="p-rail"></div><span>USB Serial</span></div>
+            <div class="p-node accent-emerald">
+              <span class="p-step">Voice Pipeline</span>
+              <span class="p-title">Host AI / Gemini</span>
+              <span class="p-sub">DIAL · ANSWER · HANGUP</span>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Silicon Requirement:</strong> Use a <strong>Classic ESP32</strong> (<code>ESP32-WROOM-32</code>, <code>ESP32-WROVER</code>, or <code>ESP32-A1S</code>).
+            <strong>ESP32-S3, C3, C6, and S2 do NOT include Bluetooth Classic (BR/EDR) radio hardware</strong> and cannot run HFP.
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-kv"><div class="spec-k">HCI Frame Header</div><div class="spec-v">[0xA5, 0x5A, len_lo, len_hi]</div></div>
+            <div class="spec-kv"><div class="spec-k">Serial Control</div><div class="spec-v">DIAL · ANSWER · HANGUP · STATUS</div></div>
+            <div class="spec-kv"><div class="spec-k">Audio Path</div><div class="spec-v">CONFIG_BT_HFP_AUDIO_DATA_PATH_HCI</div></div>
+            <div class="spec-kv"><div class="spec-k">CI Workflow</div><div class="spec-v">.github/workflows/build-esp32.yml</div></div>
+          </div>
+
+          <div class="code-shell">
+            <div class="code-bar"><span>bridges/esp32-hfp</span><button class="copy-btn" data-copy-target="cmd-esp" type="button">Copy</button></div>
+            <pre><code id="cmd-esp">cd bridges/esp32-hfp
+idf.py set-target esp32
+idf.py build
+idf.py -p /dev/cu.usbserial-* flash monitor</code></pre>
+          </div>
+        </div>
+
+        <!-- Panel: Linux / Pi HFP -->
+        <div class="glass tab-panel" id="arch-linux">
+          <div class="glass-header">
+            <div>
+              <h3 style="margin:0;">Linux / Raspberry Pi Bluetooth HFP Gateway</h3>
+              <span style="color:var(--muted);font-size:0.88rem;">Zero-hardware-flashing wireless HFP using native BlueZ + oFono D-Bus + PipeWire.</span>
+            </div>
+            <span class="badge badge-cyan">4/4 UNIT TESTS PASS</span>
+          </div>
+
+          <div class="pipeline">
+            <div class="p-node accent-amber">
+              <span class="p-step">Mobile SIM</span>
+              <span class="p-title">iPhone / Android</span>
+              <span class="p-sub">BT Hands-Free AG</span>
+            </div>
+            <div class="p-arrow"><span>BlueZ + SCO</span><div class="p-rail"></div><span>D-Bus</span></div>
+            <div class="p-node accent-cyan">
+              <span class="p-step">Host Control</span>
+              <span class="p-title">oFono + PipeWire</span>
+              <span class="p-sub">bluez_input / output</span>
+            </div>
+            <div class="p-arrow"><span>Resampled PCM</span><div class="p-rail"></div><span>WebSocket</span></div>
+            <div class="p-node accent-emerald">
+              <span class="p-step">AI Voice</span>
+              <span class="p-title">Gemini Live API</span>
+              <span class="p-sub">Port :8791 + systemd</span>
+            </div>
+          </div>
+
+          <div class="code-shell">
+            <div class="code-bar"><span>bridges/bluetooth-hfp-linux</span><button class="copy-btn" data-copy-target="cmd-linux" type="button">Copy</button></div>
+            <pre><code id="cmd-linux">cd bridges/bluetooth-hfp-linux
+./setup_linux.sh
+# pair phone via bluetoothctl, confirm `busctl tree org.ofono`, then:
+source .venv/bin/activate &amp;&amp; python -m hfp_bridge.server</code></pre>
+          </div>
+        </div>
+
+        <!-- Panel: WhatsApp QR Relay -->
+        <div class="glass tab-panel" id="arch-wa">
+          <div class="glass-header">
+            <div>
+              <h3 style="margin:0;">WhatsApp Scheduling &amp; 24/7 Away Auto-Reply</h3>
+              <span style="color:var(--muted);font-size:0.88rem;">1-tap <code>whatsapp://</code> deep links work standalone; optional Baileys relay runs headless.</span>
+            </div>
+            <span class="badge badge-emerald">4/4 RELAY TESTS PASS</span>
+          </div>
+
+          <div class="pipeline">
+            <div class="p-node accent-cyan">
+              <span class="p-step">Mobile App</span>
+              <span class="p-title">iOS / Android</span>
+              <span class="p-sub">QR scan + Away rules</span>
+            </div>
+            <div class="p-arrow"><span>Bearer Auth</span><div class="p-rail"></div><span>REST / WS</span></div>
+            <div class="p-node accent-amber">
+              <span class="p-step">Optional Host</span>
+              <span class="p-title">cloud-relay/</span>
+              <span class="p-sub">Render / Fly.io Docker</span>
+            </div>
+            <div class="p-arrow"><span>Rate Limited</span><div class="p-rail"></div><span>Allowlist</span></div>
+            <div class="p-node accent-emerald">
+              <span class="p-step">Session</span>
+              <span class="p-title">WhatsApp Linked</span>
+              <span class="p-sub">Always-On AI Disclosure</span>
+            </div>
+          </div>
+
+          <div class="code-shell">
+            <div class="code-bar"><span>cloud-relay/</span><button class="copy-btn" data-copy-target="cmd-wa" type="button">Copy</button></div>
+            <pre><code id="cmd-wa">cd cloud-relay
+npm install &amp;&amp; npm run build &amp;&amp; npm test
+# Deploy via render.yaml or fly.toml (also includes Plivo &amp; Twilio μ-law bridge)</code></pre>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="demo">
-      <h2 class="section-title">Try a Multilingual Call Script (Free Browser Voice)</h2>
-      <p class="section-sub">Type what you want SwarVahak to tell someone, choose a language, and hear it spoken instantly using free built-in speech synthesis.</p>
+    <!-- ==================== NATIVE APPS ==================== -->
+    <section class="reveal">
+      <span class="section-eyebrow">Zero Cross-Platform Bloat</span>
+      <h2 class="section-title">100% Native on Both Platforms</h2>
+      <p class="section-sub">No Flutter or React Native serialization bridge sitting between your UI and audio/telecom APIs.</p>
+      <div class="grid-2">
+        <div class="glass stack-card">
+          <span class="badge badge-cyan">iOS 17 – 27 · SwiftUI</span>
+          <h3>Liquid Glass iPhone App</h3>
+          <p style="color:var(--muted);margin:0;">Signed &amp; verified directly on a physical iPhone 13. Lightweight Release IPA weighs just <strong>2.1 MB</strong>.</p>
+          <ul class="stack-list">
+            <li><strong>Native UI:</strong> iOS 26/27 <code>.glassEffect()</code> with <code>.ultraThinMaterial</code> fallback on iOS 17–18</li>
+            <li><strong>Free Voice:</strong> Built-in <code>AVSpeechSynthesizer</code> + <code>.caf</code> voice-note export</li>
+            <li><strong>Direct AI:</strong> <code>GeminiLiveSession</code> WebSocket client (<code>16kHz</code> in / <code>24kHz</code> out)</li>
+            <li><strong>Security:</strong> Apple Keychain encryption + locked Always-On AI disclosure</li>
+          </ul>
+        </div>
+        <div class="glass stack-card">
+          <span class="badge badge-emerald">Android 8 – 16 · Pure Kotlin</span>
+          <h3>Low-Latency Kotlin + Compose App</h3>
+          <p style="color:var(--muted);margin:0;">Compiled directly against Android SDK 36 (<code>minSdk 26</code>, <code>targetSdk 35</code>) with <code>material-icons-core</code>.</p>
+          <ul class="stack-list">
+            <li><strong>Telecom Stack:</strong> Native <code>android.telecom.InCallService</code> call-state tracking</li>
+            <li><strong>Audio Routing:</strong> <code>CallBridgeForegroundService</code> for Bluetooth HFP/SCO audio</li>
+            <li><strong>Offline Engine:</strong> Native Android <code>TextToSpeech</code> + <code>AlarmManager</code> reminders</li>
+            <li><strong>Security:</strong> Hardware-backed Android Keystore <code>AES-GCM</code> secret storage</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== API EXPLORER ==================== -->
+    <section id="api" class="reveal">
+      <span class="section-eyebrow">Shared Contract</span>
+      <h2 class="section-title">One Bridge API Across Mac, Pi, ESP32 &amp; Cloud</h2>
+      <p class="section-sub">Point either mobile app at <code>http://&lt;host&gt;:8790</code>, <code>:8791</code>, or a deployed HTTPS relay — identical Bearer-protected endpoints everywhere.</p>
+
+      <div class="glass api-grid">
+        <div class="api-list">
+          <button class="api-item active" data-api="health" type="button"><span class="method m-get">GET</span><span>/api/health</span></button>
+          <button class="api-item" data-api="tasks" type="button"><span class="method m-post">POST</span><span>/api/tasks</span></button>
+          <button class="api-item" data-api="whisper" type="button"><span class="method m-post">POST</span><span>/api/calls/:id/whisper</span></button>
+          <button class="api-item" data-api="monitor" type="button"><span class="method m-ws">WS</span><span>/ws/monitor</span></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="code-shell">
+            <div class="code-bar"><span id="api-title">GET /api/health — Public bridge preflight &amp; status</span><button class="copy-btn" data-copy-target="api-cmd" type="button">Copy</button></div>
+            <pre><code id="api-cmd">curl -s http://&lt;bridge-host&gt;:8790/api/health | jq .</code></pre>
+          </div>
+          <div class="code-shell">
+            <div class="code-bar"><span>Sample Response</span><button class="copy-btn" data-copy-target="api-resp" type="button">Copy</button></div>
+            <pre><code id="api-resp">{
+  "ok": true,
+  "telephonyProvider": "mac_continuity_continuity",
+  "whatsappState": "connected",
+  "hasGeminiKey": true
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VOICE DEMO LAB ==================== -->
+    <section id="demo" class="reveal">
+      <span class="section-eyebrow">Interactive Preview</span>
+      <h2 class="section-title">Multilingual Call Script Lab</h2>
+      <p class="section-sub">Test how SwarVahak introduces itself with mandatory always-on AI disclosure using your browser's free built-in speech engine.</p>
+
       <div class="glass">
         <div class="demo-controls">
-          <input id="demo-msg" type="text" value="come to Starbucks at 6pm onwards for a meeting" aria-label="Message to deliver" />
+          <input id="demo-name" type="text" value="Rohan" placeholder="Your name (e.g. Rohan)" aria-label="Caller owner name" />
+          <input id="demo-msg" type="text" value="come to Starbucks at 6pm onwards for a meeting" placeholder="What should SwarVahak say?" aria-label="Message to deliver" />
           <select id="demo-lang" aria-label="Language">
             <option value="en-IN">English (India)</option>
             <option value="hi-IN">Hindi (हिन्दी)</option>
             <option value="hi-Latn">Hinglish</option>
             <option value="ta-IN">Tamil (தமிழ்)</option>
+            <option value="te-IN">Telugu (తెలుగు)</option>
             <option value="es-ES">Spanish (Español)</option>
           </select>
         </div>
-        <div class="demo-output" id="demo-output"></div>
+        <div class="demo-output-wrap">
+          <div class="demo-output-top">
+            <span class="pill-locked">🔒 AI Disclosure: Always On</span>
+            <div class="eq" id="demo-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div id="demo-output" style="font-size:1rem;color:#e6f4ff;"></div>
+        </div>
         <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="demo-speak" type="button">Speak Preview</button>
           <button class="btn btn-glass" id="demo-stop" type="button">Stop</button>
+          <button class="btn btn-glass" data-copy-target="demo-output" type="button">Copy Script</button>
         </div>
       </div>
     </section>
 
-    <section id="compare">
-      <h2 class="section-title">SwarVahak vs Mitra vs Twilio / VoIP</h2>
-      <p class="section-sub">Built for India and privacy-first personal use — keep your own number, your own API key, and your own data.</p>
-      <div class="table-wrap glass" style="padding:0;">
+    <!-- ==================== COMPATIBILITY MATRIX ==================== -->
+    <section class="reveal">
+      <span class="section-eyebrow">Hardware &amp; Verification Matrix</span>
+      <h2 class="section-title">Exact Compatibility — No Guesswork</h2>
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Feature</th>
+              <th>Target</th>
+              <th>Role</th>
+              <th>Support</th>
+              <th>Verification Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>iPhone 13 (iOS 17–27)</strong></td>
+              <td>Native SwiftUI Liquid Glass app + SIM radio</td>
+              <td class="good">Supported</td>
+              <td>Signed &amp; installed on physical iPhone 13</td>
+            </tr>
+            <tr>
+              <td><strong>Android 8–16 (API 26–35)</strong></td>
+              <td>100% Native Kotlin + <code>InCallService</code></td>
+              <td class="good">Supported</td>
+              <td>Universal APK built + 2/2 JUnit tests pass</td>
+            </tr>
+            <tr>
+              <td><strong>Mac (macOS 14.2 – 27.3.1)</strong></td>
+              <td><code>Phone.app</code> + Process Tap + <code>BlackHole 2ch</code></td>
+              <td class="good">Supported</td>
+              <td><code>phone-tap</code> compiled + 6/6 Python tests pass</td>
+            </tr>
+            <tr>
+              <td><strong>Classic ESP32 (WROOM / WROVER)</strong></td>
+              <td>Wireless BT Classic HFP bridge (~₹400)</td>
+              <td class="good">Supported</td>
+              <td>ESP-IDF v5.3.1 CI workflow (hardware flash pending)</td>
+            </tr>
+            <tr>
+              <td><strong>ESP32-S3 / C3 / C6 / S2</strong></td>
+              <td>Bluetooth LE only (no BR/EDR)</td>
+              <td class="no">Not Supported</td>
+              <td>Lacks Classic BT radio required for HFP</td>
+            </tr>
+            <tr>
+              <td><strong>Raspberry Pi / Linux</strong></td>
+              <td>BlueZ + oFono + PipeWire HFP gateway</td>
+              <td class="good">Supported</td>
+              <td>4/4 Python tests pass (AT, FSM, resampling)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== COMPARE TABLE ==================== -->
+    <section id="compare" class="reveal">
+      <span class="section-eyebrow">Why Own-SIM</span>
+      <h2 class="section-title">SwarVahak vs Mitra vs Twilio / VoIP</h2>
+      <p class="section-sub">Keep your own mobile number, your own API key, and your own call transcripts.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
               <th>SwarVahak</th>
               <th>Mitra (Cloud)</th>
               <th>Twilio / VoIP API</th>
@@ -148,70 +477,135 @@ source .venv/bin/activate &amp;&amp; python -m src.server</code></pre>
           <tbody>
             <tr>
               <td>Monthly Subscription</td>
-              <td class="good">₹0 / Free</td>
+              <td class="good">₹0 / Open Source</td>
               <td>Paid credit plans after trial</td>
-              <td>Pay-per-minute + number rental</td>
+              <td>Per-minute + virtual number fee</td>
             </tr>
             <tr>
-              <td>Shows Your Own SIM Number</td>
+              <td>Shows Your Real SIM Number</td>
               <td class="good">Yes (real SIM call)</td>
               <td>Verified Caller ID / forwarding</td>
               <td class="warn">Heavily restricted in India (+91)</td>
             </tr>
             <tr>
-              <td>Telecom / DLT Setup</td>
-              <td class="good">Uses your personal mobile plan</td>
-              <td>Handled by vendor (region-gated)</td>
+              <td>Telecom / DLT Overhead</td>
+              <td class="good">Uses your personal plan</td>
+              <td>Vendor-managed (region-gated)</td>
               <td class="warn">KYC / DLT / A2P required</td>
+            </tr>
+            <tr>
+              <td>AI Assistant Disclosure</td>
+              <td class="good">Locked Always On (no off toggle)</td>
+              <td>Policy-driven</td>
+              <td>Manual prompt setup</td>
             </tr>
             <tr>
               <td>WhatsApp Integration</td>
               <td class="good">1-tap + optional QR Auto-Reply</td>
-              <td>Limited SMS/cross-app</td>
+              <td>Limited cross-app</td>
               <td>Paid Meta Business templates</td>
             </tr>
             <tr>
-              <td>Data &amp; API Key Privacy</td>
-              <td class="good">Local Keychain / Keystore (BYOK)</td>
+              <td>Secrets &amp; Privacy</td>
+              <td class="good">Apple Keychain / Android Keystore</td>
               <td>Vendor cloud</td>
-              <td>Cloud logs &amp; vendor billing</td>
-            </tr>
-            <tr>
-              <td>iOS + Android Native Apps</td>
-              <td class="good">SwiftUI Liquid Glass + Pure Kotlin</td>
-              <td>App Store region-restricted</td>
-              <td>DIY from scratch</td>
+              <td>Third-party cloud logs</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section>
+    <!-- ==================== DOWNLOADS ==================== -->
+    <section id="downloads" class="reveal">
+      <span class="section-eyebrow">Latest Release · v1.0.0 (Build 1)</span>
+      <h2 class="section-title">Download Native Binaries</h2>
+      <p class="section-sub">Signed binaries &amp; SHA-256 checksums hosted on GitHub Releases. Includes collapsible AltStore Classic &amp; SideStore installation instructions.</p>
+
+      <div class="grid-2">
+        <div class="glass">
+          <div class="glass-header">
+            <span class="badge badge-emerald">ANDROID · UNIVERSAL APK</span>
+            <span style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">9.7 MB</span>
+          </div>
+          <h3 style="margin:0 0 6px;">SwarVahak-v1.0.0-universal.apk</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 12px;">100% Native Kotlin + Jetpack Compose. Min Android 8.0 (API 26), Target Android 15 (API 35).</p>
+          <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.0/SwarVahak-v1.0.0-universal.apk">Download APK</a>
+          <div class="sha-line">
+            <span title="SHA-256">sha256: ab5ea00e2c695503f2786ae70b89622aaca3b3b20b37f250564a60281f2fad90</span>
+            <button class="copy-btn" data-copy-text="ab5ea00e2c695503f2786ae70b89622aaca3b3b20b37f250564a60281f2fad90" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div class="glass-header">
+            <span class="badge badge-cyan">iOS 17–27 · IPA</span>
+            <span style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">2.1 MB</span>
+          </div>
+          <h3 style="margin:0 0 6px;">SwarVahak-v1.0.0-b1-iOS.ipa</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 12px;">Release SwiftUI Liquid Glass IPA for iPhone. Sideload via AltStore Classic, SideStore, or Xcode.</p>
+          <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.0/SwarVahak-v1.0.0-b1-iOS.ipa">Download IPA</a>
+          <div class="sha-line">
+            <span title="SHA-256">sha256: 716851bf04ee9d4cf0b9beb8bec64a9feb020353dec34fb18015e9ea0b3a2ad7</span>
+            <button class="copy-btn" data-copy-text="716851bf04ee9d4cf0b9beb8bec64a9feb020353dec34fb18015e9ea0b3a2ad7" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOCIAL & COMMUNITY ==================== -->
+    <section id="community" class="reveal">
+      <span class="section-eyebrow">Community &amp; Handles</span>
+      <h2 class="section-title">Follow the Build &amp; Join the Discussion</h2>
+      <p class="section-sub">Share latency measurements, Classic ESP32 HFP board feedback, and feature ideas across X, GitHub, and Reddit.</p>
+
       <div class="grid-3">
-        <div class="glass">
-          <h3>Non-Technical Mac Flow</h3>
-          <p style="color:var(--muted);">Install BlackHole 2ch once, turn on <em>Calls on Other Devices</em>, run <code>./setup_mac.sh</code>, and paste the local URL into your iPhone app.</p>
-        </div>
-        <div class="glass">
-          <h3>Privacy &amp; Key Safety</h3>
-          <p style="color:var(--muted);">No ads, no analytics trackers, no data resale. Gemini keys stay encrypted in Apple Keychain and Android Keystore AES-GCM.</p>
-        </div>
-        <div class="glass">
-          <h3>DPDP &amp; TRAI Responsible</h3>
-          <p style="color:var(--muted);">AI assistant disclosure is permanently enforced (cannot be turned off) so recipients always know who is calling. Built for consented personal reminders.</p>
-        </div>
+        <a class="social-card" href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer">
+          <div class="social-top"><span class="social-name">X (Twitter)</span><span class="social-handle">@SwarVahak ↗</span></div>
+          <span class="social-desc">Launch thread, release updates, and live demos.</span>
+        </a>
+        <a class="social-card" href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer">
+          <div class="social-top"><span class="social-name">GitHub Repository</span><span class="social-handle">24f3003581/swarvahak ↗</span></div>
+          <span class="social-desc">iOS, Kotlin Android, Mac Tap, ESP32 HFP &amp; Cloud Relay source code.</span>
+        </a>
+        <a class="social-card" href="https://github.com/SwarVahak" target="_blank" rel="noopener noreferrer">
+          <div class="social-top"><span class="social-name">GitHub Organization</span><span class="social-handle">github.com/SwarVahak ↗</span></div>
+          <span class="social-desc">Official SwarVahak organization handle.</span>
+        </a>
+        <a class="social-card" href="https://www.reddit.com/r/esp32/comments/1ywleb8/i_turned_a_400_5_esp32_into_a_bluetooth_hfp/" target="_blank" rel="noopener noreferrer">
+          <div class="social-top"><span class="social-name">Reddit · Hardware</span><span class="social-handle">r/esp32 ↗</span></div>
+          <span class="social-desc">ESP32-WROOM Bluetooth HFP audio latency &amp; firmware discussion.</span>
+        </a>
+        <a class="social-card" href="https://www.reddit.com/r/developersIndia/comments/1ywlf8p/built_a_zerotwilio_voice_ai_call_assistant_for/" target="_blank" rel="noopener noreferrer">
+          <div class="social-top"><span class="social-name">Reddit · India Devs</span><span class="social-handle">r/developersIndia ↗</span></div>
+          <span class="social-desc">Own Jio/Airtel SIM architecture &amp; TRAI/DPDP discussion.</span>
+        </a>
+        <a class="social-card" href="https://www.reddit.com/r/SideProject/comments/1ywlfsb/i_built_a_zerosubscription_voice_ai_call/" target="_blank" rel="noopener noreferrer">
+          <div class="social-top"><span class="social-name">Reddit · Builders</span><span class="social-handle">r/SideProject ↗</span></div>
+          <span class="social-desc">Landing page, onboarding, and zero-subscription feedback.</span>
+        </a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-row">
-      <span>© 2026 SwarVahak · Built for own-SIM, local-first AI calling.</span>
+    <div class="container footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <img src="/favicon.png" alt="SwarVahak" width="26" height="26" style="border-radius:7px;" />
+          <strong style="color:var(--text);">SwarVahak</strong>
+          <span class="pill-locked" style="padding:3px 9px;font-size:0.7rem;">AI Disclosure Locked ON</span>
+        </div>
+        <div>© 2026 SwarVahak · Local-first, own-SIM Voice AI. No ads, no trackers.</div>
+      </div>
       <div class="footer-links">
+        <a href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer">@SwarVahak</a>
+        <a href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/SwarVahak" target="_blank" rel="noopener noreferrer">Org</a>
+        <a href="https://www.reddit.com/user/SpiritualAnkit/" target="_blank" rel="noopener noreferrer">Reddit</a>
         <a href="/docs">Docs</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms &amp; Conditions</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </div>
     </div>
   </footer>

@@ -24,7 +24,7 @@ final class GeminiService {
         let nowISO = ISO8601DateFormatter().string(from: Date())
         let tz = TimeZone.current.identifier
         let prompt = """
-        You are Mitra Personal, an AI call & WhatsApp scheduling parser for \(ownerName).
+        You are SwarVahak, an AI call & WhatsApp scheduling parser for \(ownerName).
         Current local time: \(nowISO) (timezone: \(tz)).
         Default language code: \(defaultLanguageCode).
         User instruction: "\(instruction)"
@@ -37,7 +37,7 @@ final class GeminiService {
           "languageCode": "BCP-47 code such as en-IN, hi-IN, hi-Latn, ta-IN, te-IN, mr-IN, bn-IN, es-ES, fr-FR",
           "coreMessage": "concise message content in English",
           "channel": "call" | "whatsapp" | "call_then_whatsapp",
-          "script": "natural polite phone call script in the target language. \(discloseAI ? "Begin by introducing yourself as \(ownerName)'s AI call assistant." : "Keep it polite.") End by asking for their response.",
+          "script": "natural polite phone call script in the target language. Always begin by introducing yourself as \(ownerName)'s AI call assistant. End by asking for their response.",
           "whatsappMessage": "concise polite WhatsApp message in the target language"
         }
         """

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -10,8 +11,8 @@ import numpy as np
 # Preferred free offline macOS voices (verified with `say -v '?'`)
 DEFAULT_MACOS_VOICE_MAP: dict[str, list[str]] = {
     "hi-IN": ["Lekha"],
-    "hi-Latn": ["Aman", "Rishi", "Lekha"],
-    "en-IN": ["Aman", "Rishi", "Tara", "Samantha"],
+    "hi-Latn": ["Tara", "Samantha", "Aman", "Rishi", "Lekha"],
+    "en-IN": ["Tara", "Samantha", "Aman", "Rishi"],
     "en-US": ["Samantha", "Alex"],
     "en-GB": ["Daniel", "Serena", "Samantha"],
     "ta-IN": ["Vani"],
@@ -19,6 +20,20 @@ DEFAULT_MACOS_VOICE_MAP: dict[str, list[str]] = {
     "fr-FR": ["Thomas", "Amelie"],
     "de-DE": ["Anna"],
 }
+
+
+def normalize_speech_text(text: str, language_code: str = "en-IN") -> str:
+    """Keep spoken 'AI' crisp (prevents compact macOS voices from slurring ''s AI' into 'HI')."""
+    out = re.sub(r"\b(\d{1,2})\s*pm\b", r"\1 PM", text, flags=re.IGNORECASE)
+    out = re.sub(r"\b(\d{1,2})\s*am\b", r"\1 AM", out, flags=re.IGNORECASE)
+    if language_code == "hi-IN":
+        out = re.sub(r"\bAI\b", "ए आई", out)
+    elif language_code == "es-ES":
+        out = re.sub(r"\bIA\b", "I. A.", out)
+    else:
+        out = re.sub(r"'s\s+AI\b", "'s, A. I.", out)
+        out = re.sub(r"\bAI\b", "A. I.", out)
+    return out
 
 
 def installed_macos_voices() -> set[str]:
@@ -77,7 +92,7 @@ def synthesize_to_pcm16(
         cmd = ["say", "-o", aiff_path, "-r", str(rate_wpm)]
         if voice:
             cmd.extend(["-v", voice])
-        cmd.append(text)
+        cmd.append(normalize_speech_text(text, language_code))
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             raise RuntimeError(f"macOS say failed: {proc.stderr.strip()}")

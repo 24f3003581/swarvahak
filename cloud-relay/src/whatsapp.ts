@@ -67,7 +67,7 @@ export class WhatsAppService {
       auth: state,
       logger: pino({ level: "silent" }),
       printQRInTerminal: false,
-      browser: ["Mitra Personal", "iPhone Companion", "1.0.0"]
+      browser: ["SwarVahak", "Mobile Companion", "1.0.1"]
     });
     this.sock = sock;
 

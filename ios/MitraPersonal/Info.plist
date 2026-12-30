@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>
@@ -33,7 +33,7 @@
 	<key>NSContactsUsageDescription</key>
 	<string>Pick contacts directly from your iPhone to schedule AI calls and WhatsApp messages.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connect to your self-hosted Mitra cloud relay or local test server if configured.</string>
+	<string>Connect to your local SwarVahak bridge (Mac Continuity / ESP32) or optional relay server.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Speak scheduling instructions, test simulated calls, and talk with Gemini Live API.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

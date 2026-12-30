@@ -20,16 +20,44 @@ final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelega
         synthesizer.delegate = self
     }
 
+    /// Normalizes spoken text so on-device TTS pronounces "AI" cleanly instead of slurring "'s AI" into "HI".
+    static func toSpeechText(_ text: String, languageCode: String) -> String {
+        var out = text
+            .replacingOccurrences(of: #"\b(\d{1,2})\s*pm\b"#, with: "$1 PM", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: #"\b(\d{1,2})\s*am\b"#, with: "$1 AM", options: [.regularExpression, .caseInsensitive])
+        if languageCode == "hi-IN" {
+            out = out.replacingOccurrences(of: #"\bAI\b"#, with: "ए आई", options: .regularExpression)
+        } else if languageCode == "es-ES" {
+            out = out.replacingOccurrences(of: #"\bIA\b"#, with: "I. A.", options: .regularExpression)
+        } else {
+            out = out
+                .replacingOccurrences(of: #"'s\s+AI\b"#, with: "'s, A. I.", options: .regularExpression)
+                .replacingOccurrences(of: #"\bAI\b"#, with: "A. I.", options: .regularExpression)
+        }
+        return out
+    }
+
     static func availableVoices(for languageCode: String) -> [AVSpeechSynthesisVoice] {
         let target = LanguageOption.find(languageCode).speechLocale
         let prefix = String(target.prefix(2))
         let all = AVSpeechSynthesisVoice.speechVoices()
+        func rank(_ v: AVSpeechSynthesisVoice) -> Int {
+            var score = v.quality.rawValue * 100
+            let lower = v.name.lowercased()
+            if ["tara", "isha", "samantha", "karen", "daniel", "moira", "serena"].contains(where: { lower.contains($0) }) {
+                score += 20
+            }
+            if v.quality == .default && (lower.hasPrefix("aman") || lower.hasPrefix("rishi")) {
+                score -= 25
+            }
+            return score
+        }
         let exact = all.filter { $0.language.lowercased() == target.lowercased() }
         if !exact.isEmpty {
-            return exact.sorted { $0.quality.rawValue > $1.quality.rawValue }
+            return exact.sorted { rank($0) > rank($1) }
         }
         return all.filter { $0.language.lowercased().hasPrefix(prefix.lowercased()) }
-            .sorted { $0.quality.rawValue > $1.quality.rawValue }
+            .sorted { rank($0) > rank($1) }
     }
 
     func speak(
@@ -47,7 +75,7 @@ final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelega
         try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? session.setActive(true)
 
-        let utterance = AVSpeechUtterance(string: text)
+        let utterance = AVSpeechUtterance(string: Self.toSpeechText(text, languageCode: languageCode))
         if !voiceIdentifier.isEmpty, let custom = AVSpeechSynthesisVoice(identifier: voiceIdentifier) {
             utterance.voice = custom
         } else if let best = Self.availableVoices(for: languageCode).first {
@@ -82,7 +110,7 @@ final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelega
             .appendingPathComponent("mitra_note_\(Int(Date().timeIntervalSince1970)).caf")
         try? FileManager.default.removeItem(at: outURL)
 
-        let utterance = AVSpeechUtterance(string: text)
+        let utterance = AVSpeechUtterance(string: Self.toSpeechText(text, languageCode: languageCode))
         if !voiceIdentifier.isEmpty, let custom = AVSpeechSynthesisVoice(identifier: voiceIdentifier) {
             utterance.voice = custom
         } else if let best = Self.availableVoices(for: languageCode).first {
@@ -171,7 +199,7 @@ final class SpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelega
             inputNode.removeTap(onBus: 0)
             let recordingFormat = inputNode.outputFormat(forBus: 0)
             guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else {
-                speechError = "Microphone input is unavailable on this simulator. Type your command instead."
+                speechError = "Microphone input is unavailable right now. Type your command instead."
                 stopListening()
                 return
             }

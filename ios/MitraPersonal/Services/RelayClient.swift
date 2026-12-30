@@ -74,7 +74,7 @@ final class RelayClient {
             "languageCode": task.languageCode,
             "channel": task.channel.rawValue,
             "scheduledFor": ISO8601DateFormatter().string(from: task.scheduledFor),
-            "discloseAI": task.discloseAI,
+            "discloseAI": true,
             "sendFollowUpOnWhatsApp": task.sendFollowUpOnWhatsApp
         ]
         let req = try makeRequest(path: "/api/tasks", method: "POST", body: body)
@@ -124,7 +124,7 @@ final class RelayClient {
             "enabled": away.enabled,
             "customStatus": away.customStatus,
             "defaultLanguageCode": away.defaultLanguageCode,
-            "discloseAI": away.discloseAI,
+            "discloseAI": true,
             "replyToGroups": away.replyToGroups,
             "allowedNumbers": away.allowedNumbersCSV.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty },
             "blockedNumbers": away.blockedNumbersCSV.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }

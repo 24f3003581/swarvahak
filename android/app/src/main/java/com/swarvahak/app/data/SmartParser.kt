@@ -65,8 +65,8 @@ object SmartParser {
         val name = if (candidateName in stopWords) "" else candidateName
 
         val core = extractCoreMessage(trimmed)
-        val script = buildScript(ownerName, name, core, lang, discloseAI)
-        val wa = buildWhatsApp(ownerName, name, core, lang, discloseAI)
+        val script = buildScript(ownerName, name, core, lang, true)
+        val wa = buildWhatsApp(ownerName, name, core, lang, true)
         val title = core.take(36).replaceFirstChar { it.uppercase() }.ifBlank { "Scheduled AI Call" }
 
         return ParsedDraft(
@@ -80,30 +80,30 @@ object SmartParser {
         )
     }
 
-    fun buildScript(ownerName: String, recipientName: String, message: String, lang: String, discloseAI: Boolean): String {
+    fun buildScript(ownerName: String, recipientName: String, message: String, lang: String, discloseAI: Boolean = true): String {
         val greet = if (recipientName.isNotBlank()) " $recipientName" else ""
         return when (lang) {
             "hi-IN" -> {
-                val intro = if (discloseAI) "नमस्ते$greet! मैं $ownerName का AI कॉल असिस्टेंट बोल रहा हूँ।" else "नमस्ते$greet!"
+                val intro = "नमस्ते$greet! मैं $ownerName का AI कॉल असिस्टेंट बोल रहा हूँ।"
                 "$intro $ownerName ने आपको संदेश देने को कहा है कि: $message। कृपया अपना जवाब बताएं।"
             }
             "hi-Latn" -> {
-                val intro = if (discloseAI) "Namaste$greet! Main $ownerName ka AI call assistant bol raha hoon." else "Namaste$greet!"
+                val intro = "Namaste$greet! Main $ownerName ka AI call assistant bol raha hoon."
                 "$intro $ownerName ne aapko batane ko kaha hai: $message. Please apna response bataiye."
             }
             else -> {
-                val intro = if (discloseAI) "Hello$greet! I am $ownerName's AI call assistant." else "Hello$greet!"
+                val intro = "Hello$greet! I am $ownerName's AI call assistant."
                 "$intro I wanted to inform you that $ownerName has requested: $message. Please let me know your response."
             }
         }
     }
 
-    fun buildWhatsApp(ownerName: String, recipientName: String, message: String, lang: String, discloseAI: Boolean): String {
+    fun buildWhatsApp(ownerName: String, recipientName: String, message: String, lang: String, discloseAI: Boolean = true): String {
         val who = recipientName.ifBlank { "there" }
         return when (lang) {
-            "hi-IN" -> "नमस्ते $who${if (discloseAI) " ($ownerName का AI असिस्टेंट)" else ""}, $message। कृपया कन्फर्म करें।"
-            "hi-Latn" -> "Hi $who${if (discloseAI) " ($ownerName ka AI assistant)" else ""}, $message. Please reply karke confirm karein."
-            else -> "Hi $who${if (discloseAI) " (this is $ownerName's AI assistant)" else ""}. $ownerName wanted to let you know: $message. Please reply to confirm!"
+            "hi-IN" -> "नमस्ते $who ($ownerName का AI असिस्टेंट), $message। कृपया कन्फर्म करें।"
+            "hi-Latn" -> "Hi $who ($ownerName ka AI assistant), $message. Please reply karke confirm karein."
+            else -> "Hi $who (this is $ownerName's AI assistant). $ownerName wanted to let you know: $message. Please reply to confirm!"
         }
     }
 

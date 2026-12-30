@@ -14,7 +14,7 @@ from src.config import BridgeConfig
 from src.continuity import sanitize_phone_number
 from src.gemini_live import build_gemini_live_url
 from src.server import create_app
-from src.tts_fallback import pick_macos_voice, resample_pcm16, synthesize_to_pcm16
+from src.tts_fallback import normalize_speech_text, pick_macos_voice, resample_pcm16, synthesize_to_pcm16
 
 
 class MacContinuityBridgeTests(unittest.TestCase):
@@ -37,8 +37,14 @@ class MacContinuityBridgeTests(unittest.TestCase):
     def test_voice_picker_and_resampler(self) -> None:
         available = {"Aman", "Lekha", "Samantha"}
         self.assertEqual(pick_macos_voice("hi-IN", available), "Lekha")
-        self.assertEqual(pick_macos_voice("en-IN", available), "Aman")
+        self.assertEqual(pick_macos_voice("en-IN", available), "Samantha")
+        self.assertEqual(pick_macos_voice("en-IN", {"Tara", "Aman", "Samantha"}), "Tara")
         self.assertEqual(pick_macos_voice("en-US", available), "Samantha")
+        self.assertEqual(
+            normalize_speech_text("Hello! I am Rohan's AI call assistant at 6pm.", "en-IN"),
+            "Hello! I am Rohan's, A. I. call assistant at 6 PM.",
+        )
+        self.assertEqual(normalize_speech_text("मैं रोहन का AI असिस्टेंट हूँ", "hi-IN"), "मैं रोहन का ए आई असिस्टेंट हूँ")
 
         t = np.linspace(0, 1, 8000, endpoint=False)
         wave = (np.sin(2 * np.pi * 440 * t) * 10000).astype(np.int16)

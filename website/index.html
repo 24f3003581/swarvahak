@@ -34,6 +34,7 @@
         </a>
         <div class="nav-center">
           <a href="#architecture">Architecture</a>
+          <a href="#videos">Videos</a>
           <a href="#api">API</a>
           <a href="#demo">Voice Lab</a>
           <a href="#compare">Compare</a>
@@ -60,6 +61,7 @@
     </div>
     <div class="mobile-drawer" id="mobile-drawer">
       <a href="#architecture">Architecture</a>
+      <a href="#videos">Videos</a>
       <a href="#api">Bridge API</a>
       <a href="#demo">Voice Lab</a>
       <a href="#compare">Compare</a>
@@ -73,7 +75,7 @@
   <main class="container">
     <!-- ==================== HERO ==================== -->
     <section class="hero">
-      <span class="pill"><span class="pill-dot"></span>v1.0.0 Open Source · Built for Own-SIM Voice AI</span>
+      <span class="pill"><span class="pill-dot"></span>v1.0.1 Open Source · Built for Own-SIM Voice AI</span>
       <h1>Your own SIM.<br /><span class="grad-text">Your own voice AI.</span><br />Zero subscriptions.</h1>
       <p class="subtitle">
         Bridge live cellular calls to Voice AI over your existing Jio, Airtel, or global mobile plan using
@@ -81,7 +83,7 @@
         controlled by <strong>native SwiftUI (Liquid Glass)</strong> and <strong>100% native Kotlin Android</strong> apps.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#downloads">Download v1.0.0 (APK &amp; IPA)</a>
+        <a class="btn btn-primary" href="#downloads">Download v1.0.1 (APK &amp; IPA)</a>
         <a class="btn btn-glass" href="/docs">Setup Guides</a>
         <a class="btn btn-glass" href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer">View Source</a>
       </div>
@@ -527,11 +529,68 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
       </div>
     </section>
 
+    <!-- ==================== VIDEOS SHOWCASE ==================== -->
+    <section id="videos" class="reveal">
+      <span class="section-eyebrow">YouTube · @SwarVahak</span>
+      <h2 class="section-title">Watch SwarVahak in Action</h2>
+      <p class="section-sub">Three 60-second Blender 5.3 Cycles breakdowns covering setup, live own-SIM call flow, and ESP32/Process Tap internals. Privacy-friendly embeds load only when you press Play.</p>
+
+      <div class="grid-3 video-grid">
+        <article class="glass video-card">
+          <div class="yt-lite" data-yt-id="yIn4t42DutE" data-yt-title="SwarVahak Setup Guide: Mac Continuity + Classic ESP32 HFP Bridge">
+            <img src="/thumb-v1.jpg" alt="SwarVahak V1 Setup Guide — ₹400 Classic ESP32 and Mac Continuity" loading="lazy" width="1280" height="720" />
+            <button class="yt-play" type="button" aria-label="Play SwarVahak Setup Guide video">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <span class="yt-dur">1:01</span>
+          </div>
+          <div class="video-meta">
+            <span class="badge badge-cyan">Video 01 · Setup Guide</span>
+            <h3>Mac Continuity + ₹400 Classic ESP32</h3>
+            <p>Single-driver <code>BlackHole 2ch</code> setup plus flashing Classic <code>ESP32-WROOM-32</code> HFP firmware (<code>BOOT</code> + <code>IO2</code> LED).</p>
+            <a href="https://youtu.be/yIn4t42DutE" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+          </div>
+        </article>
+
+        <article class="glass video-card">
+          <div class="yt-lite" data-yt-id="G-s4zB2sy1c" data-yt-title="Zero-Subscription AI Call Assistant Demo on Your Own SIM">
+            <img src="/thumb-v2.jpg" alt="SwarVahak V2 Live Call Demo — AI on your real SIM" loading="lazy" width="1280" height="720" />
+            <button class="yt-play" type="button" aria-label="Play SwarVahak Live Call Demo video">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <span class="yt-dur">1:01</span>
+          </div>
+          <div class="video-meta">
+            <span class="badge badge-emerald">Video 02 · Live Demo</span>
+            <h3>AI Calls on Your Real SIM + WhatsApp</h3>
+            <p>Multilingual call flow with mandatory always-on AI disclosure and optional QR-linked WhatsApp away auto-reply.</p>
+            <a href="https://youtu.be/G-s4zB2sy1c" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+          </div>
+        </article>
+
+        <article class="glass video-card">
+          <div class="yt-lite" data-yt-id="bQvWyz61XLU" data-yt-title="How SwarVahak Works Without Twilio: Process Tap, Classic ESP32 HFP & Gemini Live">
+            <img src="/thumb-v3.jpg" alt="SwarVahak V3 Architecture Breakdown — Exploded ESP32 and Gemini Live" loading="lazy" width="1280" height="720" />
+            <button class="yt-play" type="button" aria-label="Play SwarVahak Architecture Breakdown video">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <span class="yt-dur">1:01</span>
+          </div>
+          <div class="video-meta">
+            <span class="badge badge-amber">Video 03 · Architecture</span>
+            <h3>How It Skips Twilio &amp; VoIP</h3>
+            <p>Exploded <code>ESP-WROOM-32</code> BR/EDR layer, <code>[0xA5, 0x5A]</code> serial framing, Swift Process Tap, and Gemini Live core.</p>
+            <a href="https://youtu.be/bQvWyz61XLU" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ==================== DOWNLOADS ==================== -->
     <section id="downloads" class="reveal">
-      <span class="section-eyebrow">Latest Release · v1.0.0 (Build 1)</span>
+      <span class="section-eyebrow">Latest Release · v1.0.1 (Build 2)</span>
       <h2 class="section-title">Download Native Binaries</h2>
-      <p class="section-sub">Signed binaries &amp; SHA-256 checksums hosted on GitHub Releases. Includes collapsible AltStore Classic &amp; SideStore installation instructions.</p>
+      <p class="section-sub">Updated builds with phonetic <code>A. I.</code> TTS pronunciation, neural voice ranking, locked Always-On AI disclosure, and refreshed branding. Signed &amp; checksummed on GitHub Releases.</p>
 
       <div class="grid-2">
         <div class="glass">
@@ -539,12 +598,12 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
             <span class="badge badge-emerald">ANDROID · UNIVERSAL APK</span>
             <span style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">9.7 MB</span>
           </div>
-          <h3 style="margin:0 0 6px;">SwarVahak-v1.0.0-universal.apk</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 12px;">100% Native Kotlin + Jetpack Compose. Min Android 8.0 (API 26), Target Android 15 (API 35).</p>
-          <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.0/SwarVahak-v1.0.0-universal.apk">Download APK</a>
+          <h3 style="margin:0 0 6px;">SwarVahak-v1.0.1-universal.apk</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 12px;">100% Native Kotlin + Jetpack Compose (versionCode 2). Min Android 8.0 (API 26), Target Android 15 (API 35).</p>
+          <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.1/SwarVahak-v1.0.1-universal.apk">Download APK</a>
           <div class="sha-line">
-            <span title="SHA-256">sha256: ab5ea00e2c695503f2786ae70b89622aaca3b3b20b37f250564a60281f2fad90</span>
-            <button class="copy-btn" data-copy-text="ab5ea00e2c695503f2786ae70b89622aaca3b3b20b37f250564a60281f2fad90" type="button">Copy</button>
+            <span title="SHA-256">sha256: 17276c106509bfa51d545d79082bae8f22ed007f59cd515d54fb26ada3c6c6bb</span>
+            <button class="copy-btn" data-copy-text="17276c106509bfa51d545d79082bae8f22ed007f59cd515d54fb26ada3c6c6bb" type="button">Copy</button>
           </div>
         </div>
 
@@ -553,12 +612,12 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
             <span class="badge badge-cyan">iOS 17–27 · IPA</span>
             <span style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">2.1 MB</span>
           </div>
-          <h3 style="margin:0 0 6px;">SwarVahak-v1.0.0-b1-iOS.ipa</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 12px;">Release SwiftUI Liquid Glass IPA for iPhone. Sideload via AltStore Classic, SideStore, or Xcode.</p>
-          <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.0/SwarVahak-v1.0.0-b1-iOS.ipa">Download IPA</a>
+          <h3 style="margin:0 0 6px;">SwarVahak-v1.0.1-b2-iOS.ipa</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0 0 12px;">Release SwiftUI Liquid Glass IPA (Build 2) for iPhone. Sideload via AltStore Classic, SideStore, or Xcode.</p>
+          <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.1/SwarVahak-v1.0.1-b2-iOS.ipa">Download IPA</a>
           <div class="sha-line">
-            <span title="SHA-256">sha256: 716851bf04ee9d4cf0b9beb8bec64a9feb020353dec34fb18015e9ea0b3a2ad7</span>
-            <button class="copy-btn" data-copy-text="716851bf04ee9d4cf0b9beb8bec64a9feb020353dec34fb18015e9ea0b3a2ad7" type="button">Copy</button>
+            <span title="SHA-256">sha256: bdf685715f18459e219272d8c8f8955f8ad348fded84b83f975af02b6b429e5e</span>
+            <button class="copy-btn" data-copy-text="bdf685715f18459e219272d8c8f8955f8ad348fded84b83f975af02b6b429e5e" type="button">Copy</button>
           </div>
         </div>
       </div>

@@ -288,6 +288,23 @@ stopBtn?.addEventListener("click", () => {
   eqBars?.classList.remove("playing");
 });
 
+// Privacy-first lite YouTube facades (zero cookies/scripts until user clicks Play)
+document.querySelectorAll(".yt-lite[data-yt-id]").forEach((card) => {
+  const activate = () => {
+    if (card.querySelector("iframe")) return;
+    const id = card.getAttribute("data-yt-id");
+    const title = card.getAttribute("data-yt-title") || "SwarVahak Video";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;
+    iframe.title = title;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    card.innerHTML = "";
+    card.appendChild(iframe);
+  };
+  card.addEventListener("click", activate);
+});
+
 // Subtle scroll reveal
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(

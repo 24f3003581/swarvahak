@@ -30,7 +30,21 @@ class NativeTtsSpeaker(context: Context) {
         if (!ready) return
         val locale = Locale.forLanguageTag(if (localeTag == "hi-Latn") "en-IN" else localeTag)
         tts?.language = locale
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "swarvahak_utt_${System.currentTimeMillis()}")
+        tts?.setSpeechRate(0.94f)
+        tts?.speak(normalizeSpeechText(text, localeTag), TextToSpeech.QUEUE_FLUSH, null, "swarvahak_utt_${System.currentTimeMillis()}")
+    }
+
+    private fun normalizeSpeechText(text: String, localeTag: String): String {
+        var out = text
+            .replace(Regex("""\b(\d{1,2})\s*pm\b""", RegexOption.IGNORE_CASE), "$1 PM")
+            .replace(Regex("""\b(\d{1,2})\s*am\b""", RegexOption.IGNORE_CASE), "$1 AM")
+        out = if (localeTag == "hi-IN") {
+            out.replace(Regex("""\bAI\b"""), "ए आई")
+        } else {
+            out.replace(Regex("""'s\s+AI\b"""), "'s, A. I.")
+                .replace(Regex("""\bAI\b"""), "A. I.")
+        }
+        return out
     }
 
     fun stop() {
@@ -113,6 +127,7 @@ class BridgeAndGeminiClient {
                 .put("languageCode", languageCode)
                 .put("script", script)
                 .put("instruction", script)
+                .put("discloseAI", true)
             val req = Request.Builder()
                 .url("$clean/api/calls/start")
                 .apply { if (token.isNotBlank()) header("Authorization", "Bearer $token") }

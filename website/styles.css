@@ -606,6 +606,21 @@ section { padding: 54px 0; }
   gap: 10px;
   margin-bottom: 12px;
 }
+.demo-voice-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+.demo-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .demo-voice-row { grid-template-columns: 1fr; }
+}
 select, input, textarea {
   width: 100%;
   background: rgba(4, 7, 12, 0.72);

@@ -400,7 +400,13 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
           </div>
           <div id="demo-output" style="font-size:1rem;color:#e6f4ff;"></div>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <div class="demo-voice-row">
+          <select id="demo-voice" aria-label="Browser voice">
+            <option value="">Auto (best natural voice)</option>
+          </select>
+          <span class="demo-note">Uses your browser's local TTS engine with phonetic <code>A.I.</code> pronunciation; live SwarVahak calls use <strong>Gemini Live</strong> natural neural voice.</span>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="demo-speak" type="button">Speak Preview</button>
           <button class="btn btn-glass" id="demo-stop" type="button">Stop</button>
           <button class="btn btn-glass" data-copy-target="demo-output" type="button">Copy Script</button>

@@ -151,6 +151,7 @@ const SCRIPTS = {
 const nameInput = document.getElementById("demo-name");
 const msgInput = document.getElementById("demo-msg");
 const langSelect = document.getElementById("demo-lang");
+const voiceSelect = document.getElementById("demo-voice");
 const outputBox = document.getElementById("demo-output");
 const speakBtn = document.getElementById("demo-speak");
 const stopBtn = document.getElementById("demo-stop");
@@ -165,9 +166,92 @@ function buildScript() {
   return { lang, text };
 }
 
+// Keep "AI" crisp visually, while normalizing pronunciation for local browser TTS
+// (prevents macOS compact voices from slurring "Rohan's AI" into "Rohan's HI").
+function toSpeechText(text, lang) {
+  let out = text
+    .replace(/\b(\d{1,2})\s*pm\b/gi, "$1 PM")
+    .replace(/\b(\d{1,2})\s*am\b/gi, "$1 AM");
+  if (lang === "hi-IN") {
+    out = out.replace(/\bAI\b/g, "ए आई");
+  } else if (lang === "es-ES") {
+    out = out.replace(/\bIA\b/g, "I. A.");
+  } else {
+    // Small pause before A.I. avoids sibilant "'s" blending into "HI"
+    out = out.replace(/'s\s+AI\b/g, "'s, A. I.").replace(/\bAI\b/g, "A. I.");
+  }
+  return out;
+}
+
+const NOVELTY_VOICES = /albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i;
+
+function scoreVoice(v, targetLang) {
+  const vLang = (v.lang || "").toLowerCase();
+  const tLang = targetLang.toLowerCase();
+  const tBase = tLang.slice(0, 2);
+  let score = 0;
+
+  if (NOVELTY_VOICES.test(v.name)) score -= 200;
+  if (vLang === tLang) score += 60;
+  else if (vLang.startsWith(tBase)) score += 35;
+  else if (tBase === "en" && vLang.startsWith("en")) score += 28;
+  else score -= 80;
+
+  // Strongly prefer neural / natural / enhanced / Google voices over compact legacy voices
+  if (/natural|neural|online/i.test(v.name)) score += 120;
+  if (/google/i.test(v.name)) score += 85;
+  if (/siri|premium|enhanced|studio/i.test(v.name)) score += 80;
+  if (/neerja|prabhat|tara|isha|samantha|karen|moira|tessa|daniel|serena/i.test(v.name)) score += 25;
+  // macOS compact en-IN voices ("Aman", "Rishi") tend to sound robotic & slur "AI"
+  if (/^(aman|rishi)\b/i.test(v.name) && !/enhanced|premium|siri/i.test(v.name)) score -= 45;
+  if (!v.localService) score += 12;
+  return score;
+}
+
+function getRankedVoices(lang) {
+  if (!("speechSynthesis" in window)) return [];
+  const targetLang = lang === "hi-Latn" ? "en-IN" : lang;
+  const voices = window.speechSynthesis.getVoices();
+  return [...voices]
+    .filter((v) => !NOVELTY_VOICES.test(v.name))
+    .map((v) => ({ v, s: scoreVoice(v, targetLang) }))
+    .sort((a, b) => b.s - a.s);
+}
+
+function populateVoices() {
+  if (!voiceSelect || !("speechSynthesis" in window)) return;
+  const prev = voiceSelect.value;
+  const { lang } = buildScript();
+  const ranked = getRankedVoices(lang);
+  const top = ranked.filter((x) => x.s > -20).slice(0, 14);
+  voiceSelect.innerHTML = "";
+  const autoOpt = document.createElement("option");
+  autoOpt.value = "";
+  autoOpt.textContent = top.length
+    ? `Auto — ${top[0].v.name} (${top[0].v.lang})`
+    : "Auto (system default)";
+  voiceSelect.appendChild(autoOpt);
+  for (const { v } of top) {
+    const opt = document.createElement("option");
+    opt.value = v.name;
+    opt.textContent = `${v.name} (${v.lang})`;
+    voiceSelect.appendChild(opt);
+  }
+  if (prev && [...voiceSelect.options].some((o) => o.value === prev)) {
+    voiceSelect.value = prev;
+  }
+}
+
 nameInput?.addEventListener("input", buildScript);
 msgInput?.addEventListener("input", buildScript);
-langSelect?.addEventListener("change", buildScript);
+langSelect?.addEventListener("change", () => {
+  buildScript();
+  populateVoices();
+});
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.addEventListener?.("voiceschanged", populateVoices);
+}
 if (outputBox) buildScript();
 
 speakBtn?.addEventListener("click", () => {
@@ -177,14 +261,22 @@ speakBtn?.addEventListener("click", () => {
   }
   window.speechSynthesis.cancel();
   const { lang, text } = buildScript();
-  const utt = new SpeechSynthesisUtterance(text);
+  const spoken = toSpeechText(text, lang);
+  const utt = new SpeechSynthesisUtterance(spoken);
   utt.lang = lang === "hi-Latn" ? "en-IN" : lang;
+  const chosenName = voiceSelect?.value || "";
   const voices = window.speechSynthesis.getVoices();
+  const ranked = getRankedVoices(lang);
   const match =
-    voices.find((v) => v.lang.toLowerCase() === utt.lang.toLowerCase()) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(utt.lang.slice(0, 2).toLowerCase()));
-  if (match) utt.voice = match;
-  utt.rate = 0.96;
+    (chosenName && voices.find((v) => v.name === chosenName)) ||
+    ranked[0]?.v ||
+    voices.find((v) => v.lang.toLowerCase() === utt.lang.toLowerCase());
+  if (match) {
+    utt.voice = match;
+    utt.lang = match.lang || utt.lang;
+  }
+  utt.rate = 0.94;
+  utt.pitch = 1.0;
   utt.onstart = () => eqBars?.classList.add("playing");
   utt.onend = () => eqBars?.classList.remove("playing");
   utt.onerror = () => eqBars?.classList.remove("playing");

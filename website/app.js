@@ -149,6 +149,7 @@ const SCRIPTS = {
 };
 
 const nameInput = document.getElementById("demo-name");
+const recipientInput = document.getElementById("demo-recipient");
 const msgInput = document.getElementById("demo-msg");
 const langSelect = document.getElementById("demo-lang");
 const voiceSelect = document.getElementById("demo-voice");
@@ -157,13 +158,72 @@ const speakBtn = document.getElementById("demo-speak");
 const stopBtn = document.getElementById("demo-stop");
 const eqBars = document.getElementById("demo-eq");
 
+// One-click real-world trial scenarios (hooks first-time visitors immediately)
+const SCENARIOS = {
+  meeting: {
+    name: "Rohan",
+    recipient: "Rahul",
+    lang: "en-IN",
+    msg: "come to Starbucks at 6pm onwards for a meeting",
+    replies: [
+      "Sure, I'll reach by 6:10 PM!",
+      "Can we move it to 7 PM instead?",
+      "In a meeting — WhatsApp me the location."
+    ]
+  },
+  doctor: {
+    name: "Priya",
+    recipient: "City Clinic",
+    lang: "en-IN",
+    msg: "reschedule today's 4pm appointment to tomorrow 11am",
+    replies: [
+      "Tomorrow 11:30 AM is open, shall I book it?",
+      "Okay, noted for tomorrow at 11 AM.",
+      "Please send the patient name on WhatsApp."
+    ]
+  },
+  delivery: {
+    name: "Arjun",
+    recipient: "Courier Partner",
+    lang: "hi-Latn",
+    msg: "gate code 4821 hai, parcel reception desk pe rakh dena",
+    replies: [
+      "Theek hai bhaiya, reception pe rakh dunga.",
+      "5 minute mein pahunch raha hoon, gate lock hai.",
+      "OTP WhatsApp kar dijiye please."
+    ]
+  },
+  family: {
+    name: "Ananya",
+    recipient: "Maa",
+    lang: "hi-IN",
+    msg: "मैं ड्राइव कर रही हूँ, 20 मिनट में घर पहुँचूँगी",
+    replies: [
+      "ठीक है बेटा, आराम से आना।",
+      "आते वक्त दूध ले आना।",
+      "पहुँचकर WhatsApp कर देना।"
+    ]
+  }
+};
+
+let activeScenario = "meeting";
+let lastWhisper = "";
+let trialTimerInt = null;
+let trialTimers = [];
+let trialSeconds = 0;
+
 function buildScript() {
   const name = (nameInput?.value || "").trim() || "Rohan";
   const lang = langSelect?.value || "en-IN";
   const msg = (msgInput?.value || "").trim() || "come to Starbucks at 6pm onwards for a meeting";
   const text = (SCRIPTS[lang] || SCRIPTS["en-IN"])(name, msg);
   if (outputBox) outputBox.textContent = text;
-  return { lang, text };
+  const callerEl = document.getElementById("trial-caller");
+  if (callerEl) {
+    const rec = (recipientInput?.value || "").trim() || "Rahul";
+    callerEl.textContent = `${rec} · Own SIM (+91)`;
+  }
+  return { lang, text, name, msg };
 }
 
 // Keep "AI" crisp visually, while normalizing pronunciation for local browser TTS
@@ -177,7 +237,6 @@ function toSpeechText(text, lang) {
   } else if (lang === "es-ES") {
     out = out.replace(/\bIA\b/g, "I. A.");
   } else {
-    // Small pause before A.I. avoids sibilant "'s" blending into "HI"
     out = out.replace(/'s\s+AI\b/g, "'s, A. I.").replace(/\bAI\b/g, "A. I.");
   }
   return out;
@@ -197,12 +256,10 @@ function scoreVoice(v, targetLang) {
   else if (tBase === "en" && vLang.startsWith("en")) score += 28;
   else score -= 80;
 
-  // Strongly prefer neural / natural / enhanced / Google voices over compact legacy voices
   if (/natural|neural|online/i.test(v.name)) score += 120;
   if (/google/i.test(v.name)) score += 85;
   if (/siri|premium|enhanced|studio/i.test(v.name)) score += 80;
   if (/neerja|prabhat|tara|isha|samantha|karen|moira|tessa|daniel|serena/i.test(v.name)) score += 25;
-  // macOS compact en-IN voices ("Aman", "Rishi") tend to sound robotic & slur "AI"
   if (/^(aman|rishi)\b/i.test(v.name) && !/enhanced|premium|siri/i.test(v.name)) score -= 45;
   if (!v.localService) score += 12;
   return score;
@@ -242,27 +299,13 @@ function populateVoices() {
   }
 }
 
-nameInput?.addEventListener("input", buildScript);
-msgInput?.addEventListener("input", buildScript);
-langSelect?.addEventListener("change", () => {
-  buildScript();
-  populateVoices();
-});
-if ("speechSynthesis" in window) {
-  populateVoices();
-  window.speechSynthesis.addEventListener?.("voiceschanged", populateVoices);
-}
-if (outputBox) buildScript();
-
-speakBtn?.addEventListener("click", () => {
+function speakLine(text, lang, onEnd) {
   if (!("speechSynthesis" in window)) {
-    alert("Your browser does not support Web Speech synthesis.");
+    onEnd?.();
     return;
   }
   window.speechSynthesis.cancel();
-  const { lang, text } = buildScript();
-  const spoken = toSpeechText(text, lang);
-  const utt = new SpeechSynthesisUtterance(spoken);
+  const utt = new SpeechSynthesisUtterance(toSpeechText(text, lang));
   utt.lang = lang === "hi-Latn" ? "en-IN" : lang;
   const chosenName = voiceSelect?.value || "";
   const voices = window.speechSynthesis.getVoices();
@@ -278,14 +321,220 @@ speakBtn?.addEventListener("click", () => {
   utt.rate = 0.94;
   utt.pitch = 1.0;
   utt.onstart = () => eqBars?.classList.add("playing");
-  utt.onend = () => eqBars?.classList.remove("playing");
-  utt.onerror = () => eqBars?.classList.remove("playing");
+  utt.onend = () => { eqBars?.classList.remove("playing"); onEnd?.(); };
+  utt.onerror = () => { eqBars?.classList.remove("playing"); onEnd?.(); };
   window.speechSynthesis.speak(utt);
+}
+
+// Scenario chip switcher
+document.querySelectorAll(".scenario-chip[data-scenario]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-scenario");
+    const sc = SCENARIOS[key];
+    if (!sc) return;
+    activeScenario = key;
+    document.querySelectorAll(".scenario-chip").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (nameInput) nameInput.value = sc.name;
+    if (recipientInput) recipientInput.value = sc.recipient;
+    if (langSelect) langSelect.value = sc.lang;
+    if (msgInput) msgInput.value = sc.msg;
+    buildScript();
+    populateVoices();
+    resetTrial();
+  });
+});
+
+nameInput?.addEventListener("input", buildScript);
+recipientInput?.addEventListener("input", buildScript);
+msgInput?.addEventListener("input", buildScript);
+langSelect?.addEventListener("change", () => {
+  buildScript();
+  populateVoices();
+});
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.addEventListener?.("voiceschanged", populateVoices);
+}
+if (outputBox) buildScript();
+
+// Live Interactive Trial Session Controller
+const trialLog = document.getElementById("trial-log");
+const trialStatus = document.getElementById("trial-status");
+const trialTimer = document.getElementById("trial-timer");
+const trialReplies = document.getElementById("trial-replies");
+const replyChips = document.getElementById("reply-chips");
+const replyForm = document.getElementById("reply-form");
+const replyCustom = document.getElementById("reply-custom");
+const whisperForm = document.getElementById("whisper-form");
+const whisperInput = document.getElementById("whisper-input");
+const trialSummary = document.getElementById("trial-summary");
+const summaryBody = document.getElementById("summary-body");
+const trialWaLink = document.getElementById("trial-wa-link");
+const trialStartBtn = document.getElementById("trial-start");
+const trialResetBtn = document.getElementById("trial-reset");
+
+function setStage(idx) {
+  document.querySelectorAll(".ts-step").forEach((el) => {
+    const s = Number(el.getAttribute("data-stage"));
+    el.classList.toggle("done", s < idx);
+    el.classList.toggle("active", s === idx);
+  });
+}
+
+function addBubble(kind, label, text) {
+  if (!trialLog) return;
+  const div = document.createElement("div");
+  div.className = `t-bubble ${kind}`;
+  if (label) {
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+    div.appendChild(strong);
+  }
+  const span = document.createElement("span");
+  span.textContent = text;
+  div.appendChild(span);
+  trialLog.appendChild(div);
+  trialLog.scrollTop = trialLog.scrollHeight;
+}
+
+function clearTrialTimers() {
+  trialTimers.forEach((id) => clearTimeout(id));
+  trialTimers = [];
+  if (trialTimerInt) { clearInterval(trialTimerInt); trialTimerInt = null; }
+}
+
+function fmtSec(s) {
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function resetTrial() {
+  clearTrialTimers();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  eqBars?.classList.remove("playing");
+  lastWhisper = "";
+  trialSeconds = 0;
+  if (trialTimer) trialTimer.textContent = "00:00";
+  if (trialStatus) trialStatus.textContent = "Ready — press “Start Simulated Trial Call”";
+  setStage(0);
+  if (trialReplies) trialReplies.hidden = true;
+  if (trialSummary) trialSummary.hidden = true;
+  if (trialLog) {
+    trialLog.innerHTML = `<div class="t-bubble t-sys">Simulated browser trial — no real call is placed. You can reply as the recipient or whisper a live update to the AI.</div>`;
+  }
+}
+
+function craftFollowUp(callerText, name, rec, lang) {
+  const whisperNote = lastWhisper ? ` Also noted: ${lastWhisper}.` : "";
+  if (lang === "hi-IN") {
+    return `धन्यवाद ${rec}! मैंने नोट कर लिया है: "${callerText}"। मैं ${name} को अभी बता दूँगा।${whisperNote}`;
+  }
+  if (lang === "hi-Latn") {
+    return `Thank you ${rec}! Maine note kar liya: "${callerText}". Main ${name} ko abhi notify kar dunga.${whisperNote}`;
+  }
+  return `Thanks ${rec}! I've noted "${callerText}" and will update ${name} right away.${whisperNote} Have a great day!`;
+}
+
+function handleCallerReply(replyText) {
+  const clean = replyText.trim();
+  if (!clean) return;
+  const { lang, name, msg } = buildScript();
+  const rec = (recipientInput?.value || "").trim() || "Rahul";
+  if (trialReplies) trialReplies.hidden = true;
+  addBubble("t-caller", `${rec} · Cellular Audio`, clean);
+  if (trialStatus) trialStatus.textContent = "AI composing response…";
+
+  trialTimers.push(setTimeout(() => {
+    const reply = craftFollowUp(clean, name, rec, lang);
+    addBubble("t-ai", "SwarVahak AI", reply);
+    if (trialStatus) trialStatus.textContent = "AI wrapping up call…";
+    speakLine(reply, lang, () => {
+      clearTrialTimers();
+      setStage(3);
+      if (trialStatus) trialStatus.textContent = "Call completed · Summary ready";
+      const waText = `Hi ${rec} (this is ${name}'s AI assistant). Confirming our quick call about "${msg}". Noted response: "${clean}".${lastWhisper ? " Update: " + lastWhisper + "." : ""}`;
+      if (summaryBody) {
+        summaryBody.textContent = `${rec} replied: "${clean}".${lastWhisper ? ` Whisper applied: "${lastWhisper}".` : ""} Ready to follow up on WhatsApp or review in the app.`;
+      }
+      if (trialWaLink) {
+        trialWaLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      }
+      if (trialSummary) trialSummary.hidden = false;
+    });
+  }, 500));
+}
+
+trialStartBtn?.addEventListener("click", () => {
+  resetTrial();
+  const { lang, text, name } = buildScript();
+  const rec = (recipientInput?.value || "").trim() || "Rahul";
+  setStage(0);
+  if (trialStatus) trialStatus.textContent = `Dialing ${rec} via your own SIM (simulated)…`;
+  addBubble("t-sys", "", `Dialing ${rec} · ₹0 Twilio · Always-On AI Disclosure locked ON`);
+
+  trialTimers.push(setTimeout(() => {
+    setStage(1);
+    if (trialStatus) trialStatus.textContent = "Ringing…";
+    addBubble("t-sys", "", "Ringing… (recipient picks up)");
+  }, 900));
+
+  trialTimers.push(setTimeout(() => {
+    setStage(2);
+    if (trialStatus) trialStatus.textContent = "Connected · Live AI speaking";
+    trialTimerInt = setInterval(() => {
+      trialSeconds += 1;
+      if (trialTimer) trialTimer.textContent = fmtSec(trialSeconds);
+    }, 1000);
+    addBubble("t-ai", "SwarVahak AI · Disclosure ON", text);
+    speakLine(text, lang);
+
+    // Populate interactive quick replies right away so user can engage fast
+    const sc = SCENARIOS[activeScenario] || SCENARIOS.meeting;
+    if (replyChips) {
+      replyChips.innerHTML = "";
+      sc.replies.forEach((r) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "reply-chip";
+        b.textContent = r;
+        b.addEventListener("click", () => handleCallerReply(r));
+        replyChips.appendChild(b);
+      });
+    }
+    if (trialReplies) trialReplies.hidden = false;
+    if (trialStatus) trialStatus.textContent = `Connected · Waiting for ${rec}'s reply (or Whisper)`;
+  }, 1900));
+});
+
+replyForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!replyCustom?.value.trim()) return;
+  const val = replyCustom.value.trim();
+  replyCustom.value = "";
+  handleCallerReply(val);
+});
+
+whisperForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const note = (whisperInput?.value || "").trim();
+  if (!note) return;
+  lastWhisper = note;
+  whisperInput.value = "";
+  addBubble("t-whisper", "Silent Whisper (Recipient can't hear)", `Queued live steering for AI: "${note}"`);
+});
+
+trialResetBtn?.addEventListener("click", resetTrial);
+
+speakBtn?.addEventListener("click", () => {
+  const { lang, text } = buildScript();
+  speakLine(text, lang);
 });
 
 stopBtn?.addEventListener("click", () => {
+  clearTrialTimers();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   eqBars?.classList.remove("playing");
+  if (trialStatus) trialStatus.textContent = "Stopped";
 });
 
 // Privacy-first lite YouTube facades (zero cookies/scripts until user clicks Play)

@@ -134,8 +134,8 @@ static void hfp_client_cb(esp_hf_client_cb_event_t event, esp_hf_client_cb_param
         emit_event("ring", "incoming_call");
         break;
 
-    case ESP_HF_CLIENT_CLIP_IND_EVT:
-        emit_event("caller_id", param->clip.number);
+    case ESP_HF_CLIENT_CLIP_EVT:
+        emit_event("caller_id", param->clip.number ? param->clip.number : "");
         break;
 
     case ESP_HF_CLIENT_CIND_CALL_EVT:

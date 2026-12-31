@@ -221,7 +221,7 @@ function buildScript() {
   const callerEl = document.getElementById("trial-caller");
   if (callerEl) {
     const rec = (recipientInput?.value || "").trim() || "Rahul";
-    callerEl.textContent = `${rec} · Own SIM (+91)`;
+    callerEl.textContent = `${rec} · Simulated SIM Call`;
   }
   return { lang, text, name, msg };
 }
@@ -415,12 +415,12 @@ function resetTrial() {
   lastWhisper = "";
   trialSeconds = 0;
   if (trialTimer) trialTimer.textContent = "00:00";
-  if (trialStatus) trialStatus.textContent = "Ready — press “Start Simulated Trial Call”";
+  if (trialStatus) trialStatus.textContent = "Ready — press “Start Simulated Call”";
   setStage(0);
   if (trialReplies) trialReplies.hidden = true;
   if (trialSummary) trialSummary.hidden = true;
   if (trialLog) {
-    trialLog.innerHTML = `<div class="t-bubble t-sys">Simulated browser trial — no real call is placed. You can reply as the recipient or whisper a live update to the AI.</div>`;
+    trialLog.innerHTML = `<div class="t-bubble t-sys">Simulated browser demo — no real call is placed. Reply as the recipient or whisper a live update to the AI.</div>`;
   }
 }
 

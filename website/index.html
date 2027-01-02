@@ -54,6 +54,7 @@
           <a class="icon-btn" href="https://github.com/24f3003581/swarvahak" target="_blank" rel="noopener noreferrer" aria-label="SwarVahak on GitHub" title="GitHub Repository">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           </a>
+          <button class="btn btn-glass btn-sm nav-account-btn" id="nav-account-btn" type="button">Sign In</button>
           <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -68,6 +69,7 @@
       <a href="#api">Bridge API</a>
       <a href="#pricing">Pricing</a>
       <a href="#downloads">Downloads</a>
+      <a href="#account" id="mobile-account-link">Sign In / Account</a>
       <a href="/docs">Documentation</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms &amp; Conditions</a>
@@ -760,44 +762,37 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
         </div>
       </div>
 
-      <!-- Protected Direct UPI Early-Access Band (mirrors Udaan Visuals & BharatRig-Site) -->
+      <!-- Authenticated Direct UPI Checkout (mirrors Udaan Visuals & BharatRig-Site) -->
       <div class="pay-band" id="pay-direct">
         <div>
-          <span class="section-eyebrow" style="margin-bottom:6px;">Direct UPI Checkout · ₹0 Extra Fee · Early Access</span>
+          <span class="section-eyebrow" style="margin-bottom:6px;">Direct UPI Checkout · ₹0 Extra Fee</span>
           <h3 style="margin:0 0 8px;font-size:1.5rem;">Pick a convenience option when you're ready.</h3>
-          <p style="margin:0 0 14px;font-size:0.9rem;color:var(--muted);">Private UPI QR + 12-digit UTR verification (no Razorpay surcharge) will go live once the D1 backend launches. For now, tap any option below to copy a reservation request.</p>
+          <p style="margin:0 0 14px;font-size:0.9rem;color:var(--muted);">Sign up or log in to reveal the private UPI QR &amp; ID, create an order backed by Cloudflare D1, and submit your 12-digit UTR for manual verification. <strong>Razorpay / card gateway:</strong> currently unavailable (₹0 gateway surcharge).</p>
 
-          <div class="quick-pay-grid" role="group" aria-label="Planned pricing options">
-            <button type="button" class="qp-btn active" data-plan-name="Managed WhatsApp Relay" data-plan-price="₹199/mo" data-plan-note="24/7 hosted QR away auto-reply &amp; scheduled follow-ups — no Mac needed.">
+          <div class="quick-pay-grid" id="plan-grid" role="group" aria-label="Direct UPI pricing options">
+            <button type="button" class="qp-btn active" data-plan-id="managed-wa-relay">
               <strong>₹199/mo</strong><span>Managed WA Relay</span><small>24/7 away reply · no Mac</small>
             </button>
-            <button type="button" class="qp-btn" data-plan-name="Managed AI Minutes Pack" data-plan-price="₹299 pack" data-plan-note="Planned: prepaid regional voice minutes via compliant cloud telephony (no ESP32, no API key).">
+            <button type="button" class="qp-btn" data-plan-id="ai-minutes-pack">
               <strong>₹299 pack</strong><span>AI Minutes (Planned)</span><small>No ESP32 · no API key</small>
             </button>
-            <button type="button" class="qp-btn" data-plan-name="Assisted 1-on-1 Setup" data-plan-price="₹999 once" data-plan-note="Hands-on setup for Mac Continuity, self-hosted relay, voice tuning &amp; scripts.">
+            <button type="button" class="qp-btn" data-plan-id="assisted-setup">
               <strong>₹999 once</strong><span>Assisted Setup</span><small>Done-for-you onboarding</small>
             </button>
-            <button type="button" class="qp-btn" data-plan-name="Pre-Flashed Classic ESP32 Kit" data-plan-price="₹1,299 once" data-plan-note="Pre-flashed Classic ESP32-WROOM-32 in enclosure + USB cable (personal consented use).">
+            <button type="button" class="qp-btn" data-plan-id="esp32-hfp-kit">
               <strong>₹1,299 once</strong><span>Pre-Flashed ESP32 Kit</span><small>Plug-and-pair · no flashing</small>
             </button>
           </div>
-          <p style="font-size:0.77rem;color:var(--muted);margin:10px 0 0;">Indicative early-access pricing; no payment is collected on this static page. Personal own-SIM bridges are for consented personal use only — commercial reminder tiers (from ₹2,499/mo) will use TRAI/DLT-compliant Indian CPaaS (<code>1600xx</code> service series), not personal 10-digit SIMs.</p>
+          <p style="font-size:0.77rem;color:var(--muted);margin:10px 0 0;">Authoritative prices are enforced server-side in D1; private UPI QR &amp; ID never load for signed-out visitors. Personal own-SIM bridges are for consented personal use only — commercial reminder tiers (from ₹2,499/mo) will use TRAI/DLT-compliant Indian CPaaS (<code>1600xx</code> service series), not personal 10-digit SIMs.</p>
         </div>
 
-        <div class="qr-preview-card">
-          <div class="qr-preview-top"><b>● Early Access</b><span>UPI · ₹0 Fee</span></div>
+        <div class="qr-preview-card" id="qr-card">
+          <div class="qr-preview-top"><b>● Protected QR</b><span>UPI · ₹0 Fee</span></div>
           <div class="qr-lock-box">
             <span class="qr-lock-icon" aria-hidden="true">🔒</span>
-            <strong>Checkout Opening Soon</strong>
-            <span>Private UPI QR + UTR check is revealed after sign-in once enabled.</span>
+            <strong>Sign In to View UPI QR</strong>
+            <span>Loading secure account status...</span>
           </div>
-          <div class="qr-selected">
-            <div id="plan-selected-name" class="qr-payee">Managed WhatsApp Relay</div>
-            <div id="plan-selected-price" class="qr-price">₹199/mo</div>
-            <div id="plan-selected-note" class="qr-note">24/7 hosted QR away auto-reply &amp; scheduled follow-ups — no Mac needed.</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="plan-copy-btn" style="width:100%;">Copy Early-Access Request</button>
-          <a class="btn btn-glass btn-sm" href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer" style="width:100%;">Message @SwarVahak ↗</a>
         </div>
       </div>
     </section>
@@ -835,6 +830,36 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
             <span title="SHA-256">sha256: bdf685715f18459e219272d8c8f8955f8ad348fded84b83f975af02b6b429e5e</span>
             <button class="copy-btn" data-copy-text="bdf685715f18459e219272d8c8f8955f8ad348fded84b83f975af02b6b429e5e" type="button">Copy</button>
           </div>
+        </div>
+      </div>
+
+      <div class="glass" style="margin-top:18px;">
+        <div class="glass-header">
+          <span class="badge badge-amber">CLASSIC ESP32 · HFP FIRMWARE (CI RUN 52708395960)</span>
+          <span style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">ESP-IDF v5.3.1</span>
+        </div>
+        <h3 style="margin:0 0 6px;">Pre-Compiled Bluetooth HFP Binaries</h3>
+        <p style="color:var(--muted);font-size:0.88rem;margin:0 0 12px;">Classic ESP32 only (<code>ESP32-WROOM-32</code> / <code>WROVER</code> / <code>A1S</code> — not S3/C3/C6). Flash at <code>0x1000</code>, <code>0x8000</code>, and <code>0x10000</code> with <code>esptool.py</code>.</p>
+        <div class="fw-grid">
+          <div class="fw-item">
+            <a class="btn btn-glass btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.1/bootloader.bin">bootloader.bin (26 KB)</a>
+            <small>offset <code>0x1000</code></small>
+            <button class="copy-btn" data-copy-text="dbdc1e9d5249738cf40a75ff0d396769318919d86951cff4e21ab051970f7069" type="button">Copy SHA-256</button>
+          </div>
+          <div class="fw-item">
+            <a class="btn btn-glass btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.1/partition-table.bin">partition-table.bin (3 KB)</a>
+            <small>offset <code>0x8000</code></small>
+            <button class="copy-btn" data-copy-text="7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820" type="button">Copy SHA-256</button>
+          </div>
+          <div class="fw-item">
+            <a class="btn btn-primary btn-sm" href="https://github.com/24f3003581/swarvahak/releases/download/v1.0.1/swarvahak_esp32_hfp.bin">swarvahak_esp32_hfp.bin (925 KB)</a>
+            <small>offset <code>0x10000</code></small>
+            <button class="copy-btn" data-copy-text="0a92fc21d2b7397d1465c7898681272fc230630257e364fee9b39868617aa4ca" type="button">Copy SHA-256</button>
+          </div>
+        </div>
+        <div class="sha-line" style="margin-top:12px;">
+          <span>esptool.py --chip esp32 -p /dev/cu.usbserial-* -b 460800 write_flash 0x1000 bootloader.bin 0x8000 partition-table.bin 0x10000 swarvahak_esp32_hfp.bin</span>
+          <button class="copy-btn" data-copy-text="esptool.py --chip esp32 -p /dev/cu.usbserial-* -b 460800 write_flash 0x1000 bootloader.bin 0x8000 partition-table.bin 0x10000 swarvahak_esp32_hfp.bin" type="button">Copy</button>
         </div>
       </div>
     </section>
@@ -901,6 +926,13 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
     </div>
   </footer>
 
+  <div class="modal-backdrop" id="account-modal" hidden>
+    <div class="modal-card glass" role="dialog" aria-modal="true" aria-label="SwarVahak Account">
+      <div id="account-modal-body"></div>
+    </div>
+  </div>
+
   <script src="/app.js"></script>
+  <script src="/checkout.js"></script>
 </body>
 </html>

@@ -537,39 +537,6 @@ stopBtn?.addEventListener("click", () => {
   if (trialStatus) trialStatus.textContent = "Stopped";
 });
 
-// Early-access pricing selector (no fake checkout — copies reservation note cleanly)
-const planNameEl = document.getElementById("plan-selected-name");
-const planPriceEl = document.getElementById("plan-selected-price");
-const planNoteEl = document.getElementById("plan-selected-note");
-const planCopyBtn = document.getElementById("plan-copy-btn");
-let selectedPlan = { name: "Managed WhatsApp Relay", price: "₹199/mo" };
-
-document.querySelectorAll(".qp-btn[data-plan-name]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".qp-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    selectedPlan = {
-      name: btn.getAttribute("data-plan-name") || "Managed WhatsApp Relay",
-      price: btn.getAttribute("data-plan-price") || "₹199/mo"
-    };
-    if (planNameEl) planNameEl.textContent = selectedPlan.name;
-    if (planPriceEl) planPriceEl.textContent = selectedPlan.price;
-    if (planNoteEl) planNoteEl.textContent = btn.getAttribute("data-plan-note") || "";
-  });
-});
-
-planCopyBtn?.addEventListener("click", async () => {
-  const msg = `Hi @SwarVahak — interested in early access for: ${selectedPlan.name} (${selectedPlan.price}). My device/OS: `;
-  try {
-    await navigator.clipboard.writeText(msg);
-    const orig = planCopyBtn.textContent;
-    planCopyBtn.textContent = "Copied Request ✓";
-    setTimeout(() => { planCopyBtn.textContent = orig; }, 1800);
-  } catch {
-    planCopyBtn.textContent = "Copy manually";
-  }
-});
-
 // Privacy-first lite YouTube facades (zero cookies/scripts until user clicks Play)
 document.querySelectorAll(".yt-lite[data-yt-id]").forEach((card) => {
   const activate = () => {

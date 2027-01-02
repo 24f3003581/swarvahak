@@ -1,13 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "swarvahak",
-  "compatibility_date": "2026-12-17",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "website",
-    "html_handling": "drop-trailing-slash",
-    "not_found_handling": "none"
-  }
+  "compatibility_date": "2027-01-02",
+  "pages_build_output_dir": "website",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "swarvahak-db",
+      "database_id": "4a1a331b-aff1-431b-97d2-1f9afd0e96d9"
+    }
+  ]
 }

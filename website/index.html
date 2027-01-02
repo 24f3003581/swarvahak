@@ -38,6 +38,7 @@
           <a href="#videos">Videos</a>
           <a href="#architecture">Architecture</a>
           <a href="#api">API</a>
+          <a href="#pricing">Pricing</a>
           <a href="#downloads">Downloads</a>
           <a href="/docs">Docs</a>
           <a href="/privacy">Privacy</a>
@@ -65,6 +66,7 @@
       <a href="#videos">Videos</a>
       <a href="#architecture">Architecture</a>
       <a href="#api">Bridge API</a>
+      <a href="#pricing">Pricing</a>
       <a href="#downloads">Downloads</a>
       <a href="/docs">Documentation</a>
       <a href="/privacy">Privacy Policy</a>
@@ -702,6 +704,101 @@ npm install &amp;&amp; npm run build &amp;&amp; npm test
             <a href="https://youtu.be/bQvWyz61XLU" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING & CONVENIENCE TIERS ==================== -->
+    <section id="pricing" class="reveal">
+      <span class="section-eyebrow">Open Core + Optional Convenience</span>
+      <h2 class="section-title">Free Forever if You DIY. Paid Only for Convenience.</h2>
+      <p class="section-sub">SwarVahak's core apps, Mac Continuity bridge, Classic ESP32 firmware, and self-hosted relay remain free and open source. Optional paid add-ons are planned for people who don't want to buy or flash hardware, keep a Mac running 24/7, or manage API keys.</p>
+
+      <div class="tier-compare">
+        <div class="glass tier-box">
+          <div class="tier-eyebrow">FREE OPEN SOURCE · ₹0</div>
+          <h3>Self-Hosted / DIY</h3>
+          <p class="tier-desc">Everything needed to run SwarVahak yourself on your own SIM and API key.</p>
+          <ul class="tier-list">
+            <li><span class="ok">✓</span><span>Full GitHub source, SwiftUI iOS IPA &amp; Kotlin Android APK</span></li>
+            <li><span class="ok">✓</span><span>Mac Continuity (<code>Phone.app</code> + Process Tap + <code>BlackHole 2ch</code>)</span></li>
+            <li><span class="ok">✓</span><span>Classic ESP32 HFP firmware &amp; Linux/Pi BlueZ gateway</span></li>
+            <li><span class="ok">✓</span><span>Self-hosted <code>cloud-relay/</code> + BYO Google Gemini key</span></li>
+          </ul>
+          <a class="btn btn-glass btn-sm" href="#downloads">Download v1.0.1 (Free)</a>
+        </div>
+
+        <div class="glass tier-box paid-box">
+          <div class="tier-eyebrow amber">PLANNED · DIRECT UPI (₹0 FEE)</div>
+          <h3>Managed Convenience &amp; Hardware</h3>
+          <p class="tier-desc">Same zero-lock-in philosophy as our sister stores — no gateway markup, optional pay-per-pack via Direct UPI once checkout opens.</p>
+          <ul class="tier-list">
+            <li><span class="lk">★</span><span><strong>No Mac awake 24/7:</strong> Hosted WhatsApp QR Away Auto-Reply relay</span></li>
+            <li><span class="lk">★</span><span><strong>No flashing or terminal:</strong> Assisted setup or pre-flashed ESP32 box</span></li>
+            <li><span class="lk">★</span><span><strong>No API keys / cards:</strong> Prepaid INR minutes for regional voices</span></li>
+            <li><span class="lk">★</span><span><strong>For clinics &amp; shops:</strong> DLT / <code>1600xx</code>-compliant reminder routing</span></li>
+          </ul>
+          <a class="btn btn-primary btn-sm" href="#pay-direct">Preview Plans &amp; Reserve ↓</a>
+        </div>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="glass reason-card">
+          <strong>No Mac Left On</strong>
+          <span>Mobile background limits kill local WhatsApp sessions; a managed relay stays online 24/7.</span>
+        </div>
+        <div class="glass reason-card">
+          <strong>No 7-Day Refresh</strong>
+          <span>Free Apple sideloading expires weekly; managed web / signed access removes that chore.</span>
+        </div>
+        <div class="glass reason-card">
+          <strong>No Key Setup</strong>
+          <span>Buy simple INR packs via UPI instead of managing Gemini quotas, Docker, or <code>.env</code> files.</span>
+        </div>
+        <div class="glass reason-card">
+          <strong>SMB Compliance</strong>
+          <span>Small businesses need TRAI/DLT-compliant service routes so numbers don't get flagged.</span>
+        </div>
+      </div>
+
+      <!-- Protected Direct UPI Early-Access Band (mirrors Udaan Visuals & BharatRig-Site) -->
+      <div class="pay-band" id="pay-direct">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom:6px;">Direct UPI Checkout · ₹0 Extra Fee · Early Access</span>
+          <h3 style="margin:0 0 8px;font-size:1.5rem;">Pick a convenience option when you're ready.</h3>
+          <p style="margin:0 0 14px;font-size:0.9rem;color:var(--muted);">Private UPI QR + 12-digit UTR verification (no Razorpay surcharge) will go live once the D1 backend launches. For now, tap any option below to copy a reservation request.</p>
+
+          <div class="quick-pay-grid" role="group" aria-label="Planned pricing options">
+            <button type="button" class="qp-btn active" data-plan-name="Managed WhatsApp Relay" data-plan-price="₹199/mo" data-plan-note="24/7 hosted QR away auto-reply &amp; scheduled follow-ups — no Mac needed.">
+              <strong>₹199/mo</strong><span>Managed WA Relay</span><small>24/7 away reply · no Mac</small>
+            </button>
+            <button type="button" class="qp-btn" data-plan-name="Managed AI Minutes Pack" data-plan-price="₹299 pack" data-plan-note="Planned: prepaid regional voice minutes via compliant cloud telephony (no ESP32, no API key).">
+              <strong>₹299 pack</strong><span>AI Minutes (Planned)</span><small>No ESP32 · no API key</small>
+            </button>
+            <button type="button" class="qp-btn" data-plan-name="Assisted 1-on-1 Setup" data-plan-price="₹999 once" data-plan-note="Hands-on setup for Mac Continuity, self-hosted relay, voice tuning &amp; scripts.">
+              <strong>₹999 once</strong><span>Assisted Setup</span><small>Done-for-you onboarding</small>
+            </button>
+            <button type="button" class="qp-btn" data-plan-name="Pre-Flashed Classic ESP32 Kit" data-plan-price="₹1,299 once" data-plan-note="Pre-flashed Classic ESP32-WROOM-32 in enclosure + USB cable (personal consented use).">
+              <strong>₹1,299 once</strong><span>Pre-Flashed ESP32 Kit</span><small>Plug-and-pair · no flashing</small>
+            </button>
+          </div>
+          <p style="font-size:0.77rem;color:var(--muted);margin:10px 0 0;">Indicative early-access pricing; no payment is collected on this static page. Personal own-SIM bridges are for consented personal use only — commercial reminder tiers (from ₹2,499/mo) will use TRAI/DLT-compliant Indian CPaaS (<code>1600xx</code> service series), not personal 10-digit SIMs.</p>
+        </div>
+
+        <div class="qr-preview-card">
+          <div class="qr-preview-top"><b>● Early Access</b><span>UPI · ₹0 Fee</span></div>
+          <div class="qr-lock-box">
+            <span class="qr-lock-icon" aria-hidden="true">🔒</span>
+            <strong>Checkout Opening Soon</strong>
+            <span>Private UPI QR + UTR check is revealed after sign-in once enabled.</span>
+          </div>
+          <div class="qr-selected">
+            <div id="plan-selected-name" class="qr-payee">Managed WhatsApp Relay</div>
+            <div id="plan-selected-price" class="qr-price">₹199/mo</div>
+            <div id="plan-selected-note" class="qr-note">24/7 hosted QR away auto-reply &amp; scheduled follow-ups — no Mac needed.</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="plan-copy-btn" style="width:100%;">Copy Early-Access Request</button>
+          <a class="btn btn-glass btn-sm" href="https://x.com/SwarVahak" target="_blank" rel="noopener noreferrer" style="width:100%;">Message @SwarVahak ↗</a>
+        </div>
       </div>
     </section>
 

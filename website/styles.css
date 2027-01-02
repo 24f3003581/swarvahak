@@ -940,6 +940,131 @@ tr:last-child td { border-bottom: none; }
   .trial-fields { grid-template-columns: 1fr; }
 }
 
+/* ===================== Pricing & Direct UPI Band (mirrors BharatRig / Udaan Visuals) ===================== */
+.tier-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.tier-box { display: flex; flex-direction: column; gap: 10px; }
+.tier-box.paid-box {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: linear-gradient(180deg, rgba(14, 29, 44, 0.82), rgba(9, 15, 24, 0.92));
+}
+.tier-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+}
+.tier-eyebrow.amber { color: var(--cyan-bright); }
+.tier-box h3 { margin: 0; font-size: 1.24rem; }
+.tier-desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.tier-list { list-style: none; padding: 0; margin: 4px 0 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.tier-list li { display: flex; gap: 9px; font-size: 0.88rem; color: var(--text-soft); line-height: 1.44; }
+.tier-list .ok { color: var(--emerald-bright); font-weight: 700; }
+.tier-list .lk { color: var(--amber); font-weight: 700; }
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.reason-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reason-card strong { font-size: 0.9rem; color: #f8fbff; }
+.reason-card span { font-size: 0.8rem; color: var(--muted); line-height: 1.44; }
+
+.pay-band {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 20px;
+  align-items: stretch;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: linear-gradient(135deg, rgba(12, 22, 34, 0.92), rgba(7, 11, 18, 0.96));
+}
+.quick-pay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.qp-btn {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.16s ease;
+}
+.qp-btn:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+.qp-btn.active {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+.qp-btn strong { font-size: 1.18rem; color: var(--cyan-bright); font-family: var(--mono); }
+.qp-btn span { font-size: 0.9rem; font-weight: 600; color: #f8fbff; }
+.qp-btn small { font-size: 0.77rem; color: var(--muted); }
+
+.qr-preview-card {
+  background: rgba(4, 7, 12, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+.qr-preview-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+.qr-preview-top b { color: var(--amber); font-weight: 600; }
+.qr-lock-box {
+  border: 1px dashed rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  padding: 18px 12px;
+  text-align: center;
+  background: rgba(56, 189, 248, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.qr-lock-icon { font-size: 1.4rem; }
+.qr-lock-box strong { font-size: 0.88rem; color: #e6f4ff; }
+.qr-lock-box span { font-size: 0.76rem; color: var(--muted); line-height: 1.38; }
+.qr-selected { text-align: center; }
+.qr-payee { font-weight: 700; font-size: 0.94rem; color: #f8fbff; }
+.qr-price { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--emerald-bright); margin: 2px 0; }
+.qr-note { font-size: 0.77rem; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 980px) {
+  .tier-compare, .pay-band { grid-template-columns: 1fr; }
+  .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .reasons-grid, .quick-pay-grid { grid-template-columns: 1fr; }
+}
+
 /* ===================== Video Showcase ===================== */
 .video-grid { gap: 18px; }
 .video-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
